@@ -9,6 +9,6 @@ Open `index.html` in any browser to play. No install needed.
 
 ## Photos
 
-- Cakes, cake stand, mixing bowl, piping bag, ketchup bottle, tomato, cheese, lettuce, bacon, strawberry, fried egg, sausage, kiwi, blueberry, banana, candy, the spread jars, butter, honey, mayonnaise bottle and butter knife: photos supplied by the owner.
-- Peach, avocado, cucumber, cherries, cookie and doughnut: Wikimedia Commons (free licences; see each file's page on commons.wikimedia.org).
+- Cakes, cake stand, mixing bowl, piping bag, ketchup bottle, tomato, cheese, lettuce, bacon, strawberry, fried egg, sausage, kiwi, blueberry, banana, cucumber, candy, the pan loaf and sourdough slices, the chef-hat icon, the spread jars, butter, honey, mayonnaise bottle and butter knife: photos supplied by the owner.
+- Peach, avocado, cherries, cookie and doughnut: Wikimedia Commons (free licences; see each file's page on commons.wikimedia.org).
 - Original plain cake photo: Delfina Iacub on Unsplash (Unsplash License).
