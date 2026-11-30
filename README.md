@@ -7,4 +7,8 @@ A tiny interactive bakehouse in one HTML page.
 
 Open `index.html` in any browser to play. No install needed.
 
-Cake base photo by Delfina Iacub on Unsplash (Unsplash License).
+## Photos
+
+- Cakes, cake stand, mixing bowl, piping bag, ketchup bottle, tomato, cheese, lettuce, bacon, strawberry, fried egg and sausage: photos supplied by the owner.
+- Banana, blueberries, kiwi, peach, avocado, cucumber, cherries, cookie and doughnut: Wikimedia Commons (free licences; see each file's page on commons.wikimedia.org).
+- Original plain cake photo: Delfina Iacub on Unsplash (Unsplash License).
