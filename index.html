@@ -148,12 +148,13 @@ body{font-family:var(--round);color:var(--ink);user-select:none;-webkit-user-sel
 .standwrap{position:relative;width:calc(270px*var(--pz,1));aspect-ratio:400/420;animation:plateIn .7s cubic-bezier(.2,1.4,.4,1) both}
 .standwrap>svg{position:absolute;left:0;bottom:0;width:100%;height:auto;z-index:0;filter:drop-shadow(0 14px 12px rgba(60,30,30,.3))}
 .standwrap .cake{position:absolute;left:7.5%;width:85%;top:23.1%;z-index:1;cursor:crosshair}
-.standwrap canvas.pipe{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.cake canvas.pipe{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+body.holding #stands .cake{cursor:none}
 .slice .item,.cake .item{transform:translate(-50%,-50%) rotate(var(--r,0deg)) scale(var(--pz,1))}
 .sizer{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.92);border-radius:999px;padding:5px 7px;box-shadow:0 6px 14px -8px rgba(110,40,60,.5)}
 .sizer .pill{padding:5px 15px;font-size:20px;line-height:1}.sizer span{font:800 13px var(--round);padding:0 4px}
 .bag{width:40px;cursor:grab;touch-action:none;transition:transform .15s;filter:drop-shadow(0 6px 4px rgba(60,30,30,.3))}.bag:hover{transform:translateY(-5px) rotate(-6deg)}.bag svg{display:block;width:100%;height:auto}
-.bowl.fr{cursor:pointer}.bowl.fr.hot{transform:translateY(-4px) rotate(-4deg)}
+.bowl.fr{cursor:pointer}.bowl svg.fb3{overflow:visible;z-index:1}.bowl.fr.hot{transform:translateY(-4px) rotate(-4deg)}
 /* ---------- cake studio ---------- */
 .main{display:grid;grid-template-columns:minmax(240px,290px) 1fr minmax(250px,300px);gap:22px;align-items:start;margin-top:16px}
 .main>*{min-width:0}
@@ -234,7 +235,7 @@ button,.chip{font:inherit;cursor:pointer}
    <div class="side">
     <p class="sh">frost it · tap a bowl, then drag the spatula</p><div class="bowls" id="frosts"></div>
     <div class="knife" id="spatula"></div>
-    <p class="sh">pipe it · drag a piping bag</p><div class="shelfrow" id="bags"></div>
+    <p class="sh">pipe it · click a bag, hold to squeeze</p><div class="shelfrow" id="bags"></div>
    </div>
    <div class="plates" id="stands"></div>
    <div class="side"><p class="sh">top it · drag from a bowl</p><div class="bowls" id="cbowls"></div></div>
@@ -676,7 +677,7 @@ function renderRack(){const rk=q('#rack');A.tray.forEach(sl=>rk.appendChild(sl.e
 function renderPlates(){const P=q('#plates');P.innerHTML='';
  if(!A.tray.length){P.innerHTML='<div class="empty">No toast yet…<br><button class="pill hot" data-go="bake">Go toast some →</button></div>';return}
  A.tray.forEach(sl=>{const w=document.createElement('div');w.className='onplate';w.appendChild(sl.el);P.appendChild(w)})}
-function setScene(s){if(s==='s1')s=A.mode==='cake'?'cbake':'bake';if(s==='s2')s=A.mode==='cake'?'ctop':'top';
+function setScene(s){if(typeof dropBag==='function')dropBag();if(s==='s1')s=A.mode==='cake'?'cbake':'bake';if(s==='s2')s=A.mode==='cake'?'ctop':'top';
  if(s==='bake'||s==='top')A.mode='bread';if(s==='cbake'||s==='ctop')A.mode='cake';
  A.scene=s;table.dataset.scene=s;
  document.querySelectorAll('.scene').forEach(x=>x.classList.toggle('on',x.id==='sc-'+s));
@@ -861,14 +862,32 @@ const STAND=`<svg viewBox="0 0 400 140"><defs><linearGradient id="sdp" x1="0" x2
 const BAG=(c,i)=>`<svg viewBox="0 0 60 120"><defs><linearGradient id="pg${i}" x1="0" x2="1"><stop offset="0" stop-color="${shade(c,-.25)}"/><stop offset=".4" stop-color="${shade(c,.25)}"/><stop offset="1" stop-color="${shade(c,-.3)}"/></linearGradient></defs>
 <path d="M22 4Q30 0 38 4L36 14H24Z" fill="#f3b8c6"/><path d="M6 16Q30 6 54 16L35 96H25Z" fill="url(#pg${i})"/><path d="M6 16Q30 6 54 16L35 96H25Z" fill="#fff" opacity=".25"/>
 <path d="M12 22Q30 15 48 22" stroke="#fff" stroke-width="2" opacity=".7" fill="none"/><path d="M25 96H35L33 112H27Z" fill="#c9ced3"/><path d="M27 100V110M30 100V112M33 100V110" stroke="#8d9399" stroke-width="1"/></svg>`;
-function frostBowl(c,i){const col=c[1];return`<svg class="b" viewBox="0 0 100 60"><ellipse cx="50" cy="20" rx="45" ry="12" fill="#c9b8b4"/></svg>
- <div class="fill"><svg viewBox="0 0 70 34" width="66"><path d="M4 32C6 14 22 6 34 6C48 6 64 14 66 32Z" fill="${col}"/><path d="M14 26C22 12 44 10 54 20M24 30C30 20 42 20 46 26" stroke="#fff" stroke-opacity=".5" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M30 6C30 0 38 0 36 6" fill="${col}"/></svg></div>
+function frostBowl(c,i){const col=c[1],dk=shade(col,-.32),dd=shade(col,-.5),lt=shade(col,.35);
+ return`<svg class="b fb3" viewBox="0 0 100 60"><defs>
+ <radialGradient id="fm${i}" cx=".36" cy=".22" r=".85"><stop offset="0" stop-color="${lt}"/><stop offset=".45" stop-color="${col}"/><stop offset=".85" stop-color="${dk}"/><stop offset="1" stop-color="${dd}"/></radialGradient>
+ <radialGradient id="fr${i}" cx=".4" cy=".3" r=".7"><stop offset="0" stop-color="${shade(col,.2)}"/><stop offset=".7" stop-color="${col}"/><stop offset="1" stop-color="${dk}"/></radialGradient>
+ <filter id="fs${i}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation=".9"/></filter>
+ <filter id="fh${i}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation=".6"/></filter></defs>
+ <ellipse cx="50" cy="20" rx="45" ry="12" fill="#c9b8b4"/><ellipse cx="50" cy="21" rx="41" ry="9.5" fill="${dd}"/>
+ <path d="M9 22C9 10 28 4 50 4C72 4 91 10 91 22Q50 33 9 22Z" fill="url(#fm${i})"/>
+ <path d="M14 22C17 15 30 12 44 14C58 16 72 13 86 21" fill="none" stroke="${dd}" stroke-opacity=".45" stroke-width="3" filter="url(#fs${i})"/>
+ <path d="M15 20C19 13 31 10 45 12C59 14 72 11 85 19" fill="none" stroke="${lt}" stroke-opacity=".8" stroke-width="1.4" stroke-linecap="round"/>
+ <path d="M24 12C26 2 40 -4 52 -4C64 -4 75 2 76 12Q50 19 24 12Z" fill="url(#fr${i})"/>
+ <path d="M28 12C34 8 46 9 52 10C60 11 68 8 74 11" fill="none" stroke="${dd}" stroke-opacity=".45" stroke-width="2.6" filter="url(#fs${i})"/>
+ <path d="M29 10C35 6 46 7 52 8C60 9 67 6 73 9" fill="none" stroke="${lt}" stroke-opacity=".85" stroke-width="1.2" stroke-linecap="round"/>
+ <path d="M36 2C38 -8 48 -13 55 -12C62 -11 66 -5 64 2Q50 7 36 2Z" fill="url(#fr${i})"/>
+ <path d="M50 -11C51 -17 56 -19 59 -17C56 -16 54 -14 55 -10Z" fill="${col}"/><path d="M51 -12C52 -16 55 -17 57 -16" fill="none" stroke="${lt}" stroke-width="1" stroke-linecap="round"/>
+ <path d="M38 1C42 -2 50 -2 56 0C60 1 62 0 63 -1" fill="none" stroke="${dd}" stroke-opacity=".4" stroke-width="2.2" filter="url(#fs${i})"/>
+ <ellipse cx="41" cy="-5" rx="4.5" ry="2" fill="#fff" opacity=".85" transform="rotate(-20 41 -5)" filter="url(#fh${i})"/>
+ <ellipse cx="33" cy="6" rx="5" ry="1.6" fill="#fff" opacity=".7" transform="rotate(-12 33 6)" filter="url(#fh${i})"/>
+ <ellipse cx="24" cy="16" rx="5.5" ry="1.6" fill="#fff" opacity=".6" transform="rotate(-10 24 16)" filter="url(#fh${i})"/>
+ <circle cx="66" cy="4" r="1.1" fill="#fff" opacity=".8"/><circle cx="80" cy="15" r="1" fill="#fff" opacity=".6"/></svg>
  <svg class="b b-front" viewBox="0 0 100 60"><defs><linearGradient id="fb${i}" x1="0" x2="1"><stop offset="0" stop-color="#e2d6d2"/><stop offset=".35" stop-color="#fff"/><stop offset="1" stop-color="#d6c8c3"/></linearGradient></defs>
  <path d="M5 20Q7 56 50 58Q93 56 95 20Q91 31 50 33Q9 31 5 20Z" fill="url(#fb${i})"/><path d="M5 20Q9 31 50 33Q91 31 95 20" fill="none" stroke="#fff" stroke-width="1.6"/></svg><span class="lbl">${c[0]}</span>`}
 function renderStands(){const P=q('#stands');P.innerHTML='';
  if(!C.rack.length){P.innerHTML='<div class="empty">No cakes yet…<br><button class="pill hot" data-go="cbake">Go bake one →</button></div>';return}
  C.rack.forEach(ck=>{const w=document.createElement('div');w.className='standwrap';w.innerHTML=STAND;w.appendChild(ck.el);
-  if(!ck.pipe){ck.pipe=document.createElement('canvas');ck.pipe.className='pipe';ck.pipe.width=800;ck.pipe.height=840}w.appendChild(ck.pipe);P.appendChild(w)})}
+  ensurePipe(ck);P.appendChild(w)})}
 function cakeAt(ev){for(const ck of C.rack){const r=ck.cv.getBoundingClientRect();if(over(ck.el,ev)){const px=(ev.clientX-r.left)*CWd/r.width,py=(ev.clientY-r.top)*CHd/r.height;
   const a=ck.cv.getContext('2d').getImageData(Math.max(0,Math.min(CWd-1,px|0)),Math.max(0,Math.min(CHd-1,py|0)),1,1).data[3];if(a>20)return{ck,x:px,y:py}}}return null}
 function setSpat(){document.querySelectorAll('.sblob').forEach(b=>{const k=C.spat;if(k&&k.amt>.04){b.style.display='';b.setAttribute('fill',k.col)}else b.style.display='none'})}
@@ -883,12 +902,40 @@ function dollop(x,px,py,col){const r=9;x.save();x.shadowColor='rgba(60,20,20,.35
  const g=x.createRadialGradient(px-3,py-4,1,px,py,r);g.addColorStop(0,shade(col,.4));g.addColorStop(.6,col);g.addColorStop(1,shade(col,-.22));x.fillStyle=g;x.beginPath();x.arc(px,py,r,0,7);x.fill();x.restore();
  x.strokeStyle=shade(col,-.22);x.lineWidth=1.1;for(let i=0;i<3;i++){x.beginPath();x.arc(px,py-1,r*(.82-i*.24),i*.9,i*.9+4.3);x.stroke()}
  x.fillStyle='rgba(255,255,255,.55)';x.beginPath();x.ellipse(px-2.5,py-4,2.6,1.4,-.5,0,7);x.fill()}
-function pipePainter(col){let last=null,acc=0;return ev=>{let hit=null;for(const ck of C.rack)if(ck.pipe&&over(ck.pipe,ev)){hit=ck;break}
- if(!hit){last=null;return}const r=hit.pipe.getBoundingClientRect(),px=(ev.clientX-r.left)*400/r.width,py=(ev.clientY-r.top)*420/r.height,x=hit.pipe.getContext('2d');x.setTransform(2,0,0,2,0,0);
- if(!last||last.ck!==hit){dollop(x,px,py,col);last={ck:hit,x:px,y:py};acc=0;return}
+/* piping lives in the cake's own space (2x res) and is masked to the cake's outline, so it never spills off */
+function ensurePipe(ck){if(ck.pipe)return;ck.pipe=document.createElement('canvas');ck.pipe.className='pipe';ck.pipe.width=CWd*2;ck.pipe.height=CHd*2;
+ ck.pipeRaw=document.createElement('canvas');ck.pipeRaw.width=CWd*2;ck.pipeRaw.height=CHd*2;ck.el.appendChild(ck.pipe)}
+function maskPipe(ck){const v=ck.pipe.getContext('2d');v.globalCompositeOperation='copy';v.drawImage(ck.pipeRaw,0,0);
+ v.globalCompositeOperation='destination-in';v.drawImage(ck.cv,0,0,CWd*2,CHd*2);v.globalCompositeOperation='source-over'}
+function onCake(ck,px,py){if(px<0||py<0||px>=CWd||py>=CHd)return false;return ck.cv.getContext('2d').getImageData(px|0,py|0,1,1).data[3]>200}
+function pipePainter(col){let last=null,acc=0;const f=ev=>{let hit=null,px,py;
+ for(const ck of C.rack){if(!ck.pipe||!ck.el.isConnected)continue;const r=ck.cv.getBoundingClientRect();px=(ev.clientX-r.left)*CWd/r.width;py=(ev.clientY-r.top)*CHd/r.height;if(onCake(ck,px,py)){hit=ck;break}}
+ if(!hit){last=null;return}const x=hit.pipeRaw.getContext('2d');x.setTransform(2,0,0,2,0,0);
+ if(!last||last.ck!==hit){dollop(x,px,py,col);last={ck:hit,x:px,y:py};acc=0;maskPipe(hit);return}
  const d=Math.hypot(px-last.x,py-last.y);acc+=d;const steps=Math.floor(acc/13);
- for(let i=1;i<=steps;i++){const t=(i*13-(acc-d))/d;dollop(x,last.x+(px-last.x)*t,last.y+(py-last.y)*t,col)}acc-=steps*13;last={ck:hit,x:px,y:py}}}
-function wipeCakes(){C.rack.forEach(ck=>{ck.frost=null;compose(ck);ck.pipe&&ck.pipe.getContext('2d').clearRect(0,0,800,840)});
+ for(let i=1;i<=steps;i++){const t=(i*13-(acc-d))/d;dollop(x,last.x+(px-last.x)*t,last.y+(py-last.y)*t,col)}acc-=steps*13;last={ck:hit,x:px,y:py};if(steps)maskPipe(hit)};
+ f.reset=()=>{last=null;acc=0};return f}
+/* click a bag to pick it up: it follows the mouse; holding the button squeezes */
+function dropBag(){const H=C.held;if(!H)return;C.held=null;removeEventListener('pointermove',H.mv);removeEventListener('pointerdown',H.dn,true);removeEventListener('pointerup',H.up);removeEventListener('keydown',H.key);
+ document.body.classList.remove('holding');const r2=H.src.getBoundingClientRect();
+ H.g.animate([{left:H.g.style.left,top:H.g.style.top},{left:r2.left+'px',top:r2.top+'px'}],{duration:380,easing:'cubic-bezier(.3,1.35,.5,1)',fill:'forwards'}).finished.then(()=>{H.g.remove();H.src.classList.remove('away')})}
+function holdBag(e,src,col,name){e.preventDefault();if(C.held)return;
+ const r=src.getBoundingClientRect(),g=document.createElement('div');g.className='ghost';g.style.width=r.width+'px';g.style.height=r.height+'px';
+ const inner=src.cloneNode(true);inner.classList.add('lift');inner.classList.remove('away');inner.style.cssText='width:100%;height:100%;margin:0;--tilt:0deg;transition:transform .12s';g.appendChild(inner);document.body.appendChild(g);src.classList.add('away');
+ const ax=r.width*.5,ay=r.height*.96,paint=pipePainter(col);let sq=false;
+ const put=ev=>{g.style.left=ev.clientX-ax+'px';g.style.top=ev.clientY-ay+'px'};put(e);
+ const H={src,g,mv:ev=>{put(ev);if(sq)paint(ev)},
+  dn:ev=>{const bag=[...document.querySelectorAll('#bags .bag')].find(b=>over(b,ev));
+   if(bag){ev.stopPropagation();ev.preventDefault();dropBag();if(bag!==src)setTimeout(()=>bag.dispatchEvent(new PointerEvent('pointerdown',{clientX:ev.clientX,clientY:ev.clientY,bubbles:true})),0);return}
+   if(ev.button!==0){dropBag();return}
+   if(ev.target.closest('button,.bowl,.knife,.nav,.sizer'))return;
+   ev.preventDefault();sq=true;paint.reset();inner.style.transform='scale(.86,1.06)';paint(ev)},
+  up:()=>{sq=false;paint.reset();inner.style.transform=''},
+  key:ev=>{if(ev.key==='Escape')dropBag()}};
+ C.held=H;document.body.classList.add('holding');
+ setTimeout(()=>{if(C.held!==H)return;addEventListener('pointerdown',H.dn,true);addEventListener('pointerup',H.up);addEventListener('keydown',H.key)},0);addEventListener('pointermove',H.mv);
+ say(`${name} piping bag in hand ♡ Hold the mouse down over a cake to squeeze. Click the bag's spot again (or press Esc) to put it down.`,'#chint2')}
+function wipeCakes(){C.rack.forEach(ck=>{ck.frost=null;compose(ck);if(ck.pipe){ck.pipe.getContext('2d').clearRect(0,0,CWd*2,CHd*2);ck.pipeRaw.getContext('2d').clearRect(0,0,CWd*2,CHd*2)}});
  document.querySelectorAll('.item[data-scene="ctop"]').forEach(i=>i.remove());say('Wiped clean — decorate again!','#chint2')}
 
 function initCakeShop(){
@@ -904,7 +951,7 @@ function initCakeShop(){
  sp.onpointerdown=e=>lift(e,sp,{tilt:'0deg',anchor:[.17,.83],onMove:ev=>{document.querySelectorAll('.bowl.fr').forEach(b=>b.classList.toggle('hot',over(b,ev)));fp(ev)},
   onDrop:ev=>{document.querySelectorAll('.bowl.fr').forEach((b,i)=>{b.classList.remove('hot');if(over(b,ev))loadSpat(FROST[i],b)});if(!C.spat&&cakeAt(ev))say('Tap a frosting bowl first to load the spatula!','#chint2')}});
  PIPES.forEach((p,i)=>{const d=document.createElement('div');d.className='bag';d.title=p[0]+' piping bag';d.innerHTML=BAG(p[1],i);
-  d.onpointerdown=e=>lift(e,d,{tilt:'0deg',anchor:[.5,.96],onMove:pipePainter(p[1])});q('#bags').appendChild(d)});
+  d.onpointerdown=e=>holdBag(e,d,p[1],p[0]);q('#bags').appendChild(d)});
  CAKE_TOPS.forEach((k,i)=>{const d=document.createElement('div');d.className='bowl';d.title=k;d.innerHTML=bowlHTML(k,i+3).replace(/bw(\d+)/g,'cbw$1');
   d.onpointerdown=e=>{e.preventDefault();d.animate([{transform:'none'},{transform:'rotate(-6deg)'},{transform:'none'}],{duration:300});
    const el=spawn(k,e.pageX,e.pageY);el.dataset.scene='ctop';startDrag(el,e);el.addEventListener('pointerup',()=>host(el),{once:true})};q('#cbowls').appendChild(d)});
