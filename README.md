@@ -13,3 +13,7 @@ Open `index.html` in any browser to play. No install needed.
 - Cherry half: "Cherry sliced white background" by Paolo Neo, Wikimedia Commons, public domain.
 - Avocado, cookie and doughnut: Wikimedia Commons (free licences; see each file's page on commons.wikimedia.org).
 - Original plain cake photo: Delfina Iacub on Unsplash (Unsplash License).
+
+### More photos
+- Heinz mustard bottle: ForeverFlying, Wikimedia Commons.
+- Jam jars, spread and sauce textures, sauce bowls, mushroom, red onion and avocado slices: reference photos supplied by the owner.
