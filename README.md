@@ -16,4 +16,4 @@ Open `index.html` in any browser to play. No install needed.
 
 ### More photos
 - Heinz mustard bottle: ForeverFlying, Wikimedia Commons.
-- Jam jars, spread and sauce textures, sauce bowls, mushroom, red onion and avocado slices: reference photos supplied by the owner.
+- Jam jars, spread and sauce textures, mushroom, red onion and avocado slices: reference photos supplied by the owner.
