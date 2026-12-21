@@ -17,3 +17,4 @@ Open `index.html` in any browser to play. No install needed.
 ### More photos
 - Heinz mustard bottle: ForeverFlying, Wikimedia Commons.
 - Jam jars, spread and sauce textures, mushroom, red onion and avocado slices: reference photos supplied by the owner.
+- Cake photos (pink and white fondant, chocolate mousse), frosting bowls, toasted meringue cupcake and strawberry slice: reference photos supplied by the owner.
