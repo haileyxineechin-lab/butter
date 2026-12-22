@@ -201,8 +201,9 @@ body.holding #stands .cake{cursor:none}
 #bin{position:fixed;left:18px;bottom:18px;z-index:55;border:0;background:rgba(255,255,255,.92);border-radius:22px;padding:6px 12px 8px;box-shadow:0 10px 22px -10px rgba(60,40,40,.55);display:none;flex-direction:column;align-items:center;font:800 13px var(--round);color:var(--ink);cursor:default;transition:transform .15s,background .15s}
 body:has(#table[data-scene="top"]) #bin,body:has(#table[data-scene="ctop"]) #bin{display:flex}
 #bin.hot{transform:scale(1.18);background:#ffe1e8}
+.liveTag.off{color:#9a7f86}
 .undoBtn:disabled,.redoBtn:disabled{opacity:.45;cursor:default}
-#liveTag{font:800 11px var(--round);color:#2f9e5b;margin-left:8px;vertical-align:middle}
+#liveTag,.liveTag{font:800 11px var(--round);color:#2f9e5b;letter-spacing:0;text-shadow:none;background:#fff;border-radius:999px;padding:2px 8px;margin-left:8px;vertical-align:middle}
 .bottlerow{flex-basis:100%;display:flex;justify-content:center;align-items:flex-end;gap:18px;margin-top:6px}.bottle.dish{height:58px;align-self:flex-end}.bottle.dish img{filter:drop-shadow(0 4px 3px rgba(60,30,30,.3))}.jar img{max-width:74px;object-fit:contain}
 .bottle img,.bag img{width:100%;display:block;pointer-events:none}.bottle{width:auto;height:96px}.bottle img{height:100%;width:auto}
 .jar img{height:66px;width:auto;display:block;margin:auto;filter:drop-shadow(0 5px 4px rgba(60,30,30,.25))}.jar{width:auto;min-width:54px}.jar>svg{width:57px!important;height:66px!important}
@@ -240,7 +241,7 @@ button,.chip{font:inherit;cursor:pointer}
   <button id="shopBtn" title="Shop" aria-label="Open the shop"><svg viewBox="0 0 64 60" width="46" height="44"><path d="M8 26h48v30H8z" fill="#fff6ee" stroke="#c45a7a" stroke-width="2.5"/><path d="M26 56V38h12v18" fill="#f9c9d6" stroke="#c45a7a" stroke-width="2.5"/><rect x="12" y="32" width="10" height="9" rx="1.5" fill="#bfe3ff" stroke="#c45a7a" stroke-width="2"/><rect x="42" y="32" width="10" height="9" rx="1.5" fill="#bfe3ff" stroke="#c45a7a" stroke-width="2"/><path d="M4 14l6-10h44l6 10z" fill="#c45a7a"/><g fill="#fff"><path d="M4 14h8v8a4 4 0 0 1-8 0z" fill="#e86d92" stroke="#c45a7a" stroke-width="1.2"/><path d="M12 14h8v8a4 4 0 0 1-8 0z" fill="#fff" stroke="#c45a7a" stroke-width="1.2"/><path d="M20 14h8v8a4 4 0 0 1-8 0z" fill="#e86d92" stroke="#c45a7a" stroke-width="1.2"/><path d="M28 14h8v8a4 4 0 0 1-8 0z" fill="#fff" stroke="#c45a7a" stroke-width="1.2"/><path d="M36 14h8v8a4 4 0 0 1-8 0z" fill="#e86d92" stroke="#c45a7a" stroke-width="1.2"/><path d="M44 14h8v8a4 4 0 0 1-8 0z" fill="#fff" stroke="#c45a7a" stroke-width="1.2"/><path d="M52 14h8v8a4 4 0 0 1-8 0z" fill="#e86d92" stroke="#c45a7a" stroke-width="1.2"/></g></svg><span class="bcount"></span></button>
   <button id="basket" title="Basket — your saved bakes" aria-label="Open basket"><svg viewBox="0 0 90 70" width="92" height="72"><path d="M22 30C22 6 68 6 68 30" fill="none" stroke="#8a5a2b" stroke-width="6" stroke-linecap="round"/><path d="M22 30C22 9 68 9 68 30" fill="none" stroke="#c48a4c" stroke-width="2.5"/><path d="M6 30h78l-9 34H15z" fill="#c4874a"/><g stroke="#8a5a2b" stroke-width="2" opacity=".75"><path d="M10 30l3.0 34"/><path d="M17 30l2.6 34"/><path d="M24 30l2.2 34"/><path d="M31 30l1.8 34"/><path d="M38 30l1.4 34"/><path d="M45 30l1.0 34"/><path d="M52 30l0.6 34"/><path d="M59 30l0.2 34"/><path d="M66 30l-0.2 34"/><path d="M73 30l-0.6 34"/><path d="M80 30l-1.0 34"/></g><g stroke="#e2b07a" stroke-width="3" opacity=".8"><path d="M8 38h74M10 47h70M12 56h66"/></g><rect x="4" y="27" width="82" height="7" rx="3.5" fill="#a76b34"/></svg><b>Basket</b><span class="bcount"></span></button>
   <button id="bin" title="Dustbin — drop a topping here to throw it away" aria-label="Dustbin"><svg viewBox="0 0 64 76" width="58" height="68"><defs><linearGradient id="binG" x1="0" x2="1"><stop offset="0" stop-color="#9aa3ad"/><stop offset=".45" stop-color="#e3e8ee"/><stop offset="1" stop-color="#8d96a0"/></linearGradient></defs><rect x="25" y="2" width="14" height="6" rx="3" fill="#7d8690"/><rect x="5" y="7" width="54" height="9" rx="3" fill="url(#binG)" stroke="#6f7882"/><path d="M9 17h46l-5 55H14z" fill="url(#binG)" stroke="#6f7882"/><g stroke="#7d8690" stroke-width="2.4" stroke-linecap="round"><path d="M22 26l2 38M32 26v38M42 26l-2 38"/></g></svg><b>Bin</b></button>
-  <div id="inv"><div class="invbox"><div class="invh"><h3>🧺 Basket <small id="liveTag">saved on this computer</small></h3><button class="pill" id="invShop">Go to shop →</button><button class="x" id="invClose" title="Close">×</button></div><div id="invgrid"></div></div></div>
+  <div id="inv"><div class="invbox"><div class="invh"><h3>🧺 Basket <small class="liveTag">saved on this computer</small></h3><button class="pill" id="invShop">Go to shop →</button><button class="x" id="invClose" title="Close">×</button></div><div id="invgrid"></div></div></div>
  </header>
 
  <section class="scene" id="sc-start"><p class="ask sh">what are we baking today?</p>
@@ -306,7 +307,7 @@ button,.chip{font:inherit;cursor:pointer}
 <section class="scene" id="sc-shop">
   <div class="shopwall">
    <div class="awning"></div>
-   <div class="shophead"><h2 class="sh">butter shop</h2><div class="coinbox">💰 <b id="coins">0</b></div></div>
+   <div class="shophead"><h2 class="sh">butter shop <small class="liveTag">saved on this computer</small></h2><div class="coinbox">💰 <b id="coins">0</b></div></div>
    <div id="shelves"></div>
   </div>
   <p class="sh traytitle">your basket · drag onto a shelf (or click) · click a shelf item to take it back</p>
@@ -1133,29 +1134,51 @@ function initCakeShop(){
 /* ================= basket (inventory) + shop ================= */
 const SHOP={basket:[],shelf:Array(12).fill(null),coins:0,open:false,timer:null,back:'start'};
 try{const s=JSON.parse(localStorage.getItem('butter.shop')||'null');if(s){SHOP.basket=s.basket||[];SHOP.shelf=(s.shelf||[]).concat(Array(12).fill(null)).slice(0,12);SHOP.coins=s.coins||0}}catch(e){}
-/* ---- shared, live store: everyone who opens this page in Claude shares one basket, shelf and till ---- */
-const LIVE={db:null,as:null,on:false,ro:false};
-function shopRefresh(){shopBadge();if(q('#inv').classList.contains('on'))renderInv();if(A.scene==='shop')renderShop();const l=q('#liveTag');if(l)l.textContent=LIVE.on?(LIVE.ro?'● live · view only':'● live · shared basket'):'saved on this computer'}
-(async function goLive(){try{if(typeof claude==='undefined'||!claude.use)return;const db=await claude.use('db');if(!db)return;LIVE.db=db;LIVE.as=await claude.use('assets');
- const fail=e=>{console.warn('shop sync',e&&e.code)};
- db.collection('basket').orderBy('t').onSnapshot(sn=>{LIVE.on=true;SHOP.basket=sn.docs.map(d=>({...d.data(),id:d.id}));shopRefresh()},fail);
- db.collection('shelf').onSnapshot(sn=>{LIVE.on=true;const sh=Array(12).fill(null);sn.docs.forEach(d=>{const i=+d.id.slice(1),v=d.data();if(v&&v.item&&i>=0&&i<12)sh[i]={...v.item}});SHOP.shelf=sh;shopRefresh()},fail);
- db.doc('shop/meta').onSnapshot(sn=>{LIVE.on=true;SHOP.coins=sn.exists?(+sn.data().coins||0):0;shopRefresh()},fail)}catch(e){console.warn(e)}})();
+/* ---- shared, live store ----
+   1) Firebase Realtime Database (the public site): everyone with the link shares one basket, shelf and till.
+   2) inside the Claude preview, where outside connections are blocked: the artifact's own shared storage.
+   3) neither reachable: this computer only. */
+const FB='https://butter-76527-default-rtdb.asia-southeast1.firebasedatabase.app';
+const LIVE={mode:'local',db:null,as:null,ro:false,tree:{}};
+Object.defineProperty(LIVE,'on',{get(){return LIVE.mode!=='local'}});
+function shopRefresh(){shopBadge();if(q('#inv').classList.contains('on'))renderInv();if(A.scene==='shop')renderShop();
+ const t=LIVE.mode==='fb'?'● live · shared with everyone':LIVE.mode==='db'?'● live · Claude preview basket':'saved on this computer';document.querySelectorAll('.liveTag').forEach(l=>{l.textContent=LIVE.ro?t+' (view only)':t;l.classList.toggle('off',!LIVE.on)})}
+function fbApply(path,data,merge){const parts=path.split('/').filter(Boolean);if(!parts.length){LIVE.tree=merge?{...LIVE.tree,...(data||{})}:(data||{});}
+ else{let o=LIVE.tree;for(let k=0;k<parts.length-1;k++){if(typeof o[parts[k]]!=='object'||!o[parts[k]])o[parts[k]]={};o=o[parts[k]]}const last=parts.at(-1);
+  if(merge){o[last]=o[last]&&typeof o[last]==='object'?o[last]:{};for(const[k,v]of Object.entries(data||{}))v===null?delete o[last][k]:o[last][k]=v}else if(data===null)delete o[last];else o[last]=data}
+ const T=LIVE.tree;SHOP.basket=Object.entries(T.basket||{}).map(([id,v])=>({...v,id})).sort((a,b)=>(a.t||0)-(b.t||0));
+ const sh=Array(12).fill(null);Object.entries(T.shelf||{}).forEach(([k,v])=>{const n=+k.slice(1);if(v&&n>=0&&n<12)sh[n]={...v}});SHOP.shelf=sh;SHOP.coins=+T.coins||0;shopRefresh()}
+const fbReq=(p,method,body)=>fetch(`${FB}/butter/${p}.json`,{method,body:body===undefined?undefined:JSON.stringify(body)}).then(r=>{if(!r.ok)throw{code:r.status===401||r.status===403?'invalid_argument':'unavailable'};return r});
+function useFirebase(){return new Promise(res=>{let ok=false,es;try{es=new EventSource(FB+'/butter.json')}catch(e){return res(false)}
+ const bail=()=>{if(!ok){try{es.close()}catch(e){}res(false)}};const tm=setTimeout(bail,7000);
+ es.addEventListener('put',e=>{const d=JSON.parse(e.data);if(!ok){ok=true;clearTimeout(tm);LIVE.mode='fb';res(true)}fbApply(d.path,d.data,false)});
+ es.addEventListener('patch',e=>{const d=JSON.parse(e.data);fbApply(d.path,d.data,true)});
+ es.addEventListener('cancel',()=>{clearTimeout(tm);bail()});es.onerror=()=>{if(!ok){clearTimeout(tm);bail()}}})}
+async function useClaudeDb(){try{if(typeof claude==='undefined'||!claude.use)return;const db=await claude.use('db');if(!db)return;LIVE.db=db;LIVE.as=await claude.use('assets');LIVE.mode='db';
+ const fail=e=>console.warn('shop sync',e&&e.code);
+ db.collection('basket').orderBy('t').onSnapshot(sn=>{SHOP.basket=sn.docs.map(d=>({...d.data(),id:d.id}));shopRefresh()},fail);
+ db.collection('shelf').onSnapshot(sn=>{const sh=Array(12).fill(null);sn.docs.forEach(d=>{const i=+d.id.slice(1),v=d.data();if(v&&v.item&&i>=0&&i<12)sh[i]={...v.item}});SHOP.shelf=sh;shopRefresh()},fail);
+ db.doc('shop/meta').onSnapshot(sn=>{SHOP.coins=sn.exists?(+sn.data().coins||0):0;shopRefresh()},fail);shopRefresh()}catch(e){console.warn(e)}}
+(async function goLive(){if(await useFirebase()){shopRefresh();return}await useClaudeDb()})();
 const dataBlob=u=>{const [h,b]=u.split(',');const bin=atob(b),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:h.slice(5).split(';')[0]})};
-function liveErr(e){if(e&&e.code==='invalid_argument'){LIVE.ro=true;say('You can look at the shared basket, but only people the owner lets contribute can change it.',A.scene==='shop'?'#shint':A.scene==='top'?'#hint2':'#chint2');shopRefresh();return}
+function liveErr(e){if(e&&e.code==='invalid_argument'){LIVE.ro=true;say('You can look at the shared basket, but changes aren’t allowed here.',A.scene==='shop'?'#shint':A.scene==='top'?'#hint2':'#chint2');shopRefresh();return}
  say(e&&e.code==='quota_exceeded'?'The shared basket is full — sell or throw some things away first.':'Couldn’t reach the shared basket — try again in a moment.',A.scene==='shop'?'#shint':A.scene==='top'?'#hint2':'#chint2')}
 const ST={
- async add(it){if(!LIVE.on){SHOP.basket.push(it);shopSave();return true}
-  try{if(LIVE.as&&it.img.startsWith('data:')){const up=await LIVE.as.upload(dataBlob(it.img));it.img='/_blob/'+up.id;it.asset=up.id}
+ async add(it){if(LIVE.mode==='local'){SHOP.basket.push(it);shopSave();return true}
+  try{if(LIVE.mode==='fb'){await fbReq('basket/'+it.id,'PUT',{...it,t:Date.now()});return true}
+   if(LIVE.as&&it.img.startsWith('data:')){const up=await LIVE.as.upload(dataBlob(it.img));it.img='/_blob/'+up.id;it.asset=up.id}
    await LIVE.db.collection('basket').doc(it.id).set({...it,t:Date.now()});return true}catch(e){liveErr(e);return false}},
- async toss(it){if(!LIVE.on){SHOP.basket=SHOP.basket.filter(t=>t.id!==it.id);shopSave();return}
-  try{await LIVE.db.collection('basket').doc(it.id).delete();if(it.asset&&LIVE.as)LIVE.as.delete(it.asset).catch(()=>{})}catch(e){liveErr(e)}},
- async shelve(it,i){if(!LIVE.on){SHOP.basket=SHOP.basket.filter(t=>t.id!==it.id);SHOP.shelf[i]=it;shopSave();return}
-  try{const {t,...item}=it;await LIVE.db.doc('shelf/s'+i).set({item});await LIVE.db.collection('basket').doc(it.id).delete()}catch(e){liveErr(e)}},
- async unshelve(i){const it=SHOP.shelf[i];if(!it)return;if(!LIVE.on){SHOP.shelf[i]=null;SHOP.basket.push(it);shopSave();return}
-  try{await LIVE.db.collection('basket').doc(it.id).set({...it,t:Date.now()});await LIVE.db.doc('shelf/s'+i).delete()}catch(e){liveErr(e)}},
- async sell(i){const it=SHOP.shelf[i];if(!it)return 0;if(!LIVE.on){SHOP.shelf[i]=null;SHOP.coins+=it.price;shopSave();return it.price}
-  try{await LIVE.db.doc('shelf/s'+i).delete();await LIVE.db.doc('shop/meta').set({coins:SHOP.coins+it.price});if(it.asset&&LIVE.as)LIVE.as.delete(it.asset).catch(()=>{});return it.price}catch(e){liveErr(e);return 0}}};
+ async toss(it){if(LIVE.mode==='local'){SHOP.basket=SHOP.basket.filter(t=>t.id!==it.id);shopSave();return}
+  try{if(LIVE.mode==='fb'){await fbReq('basket/'+it.id,'DELETE');return}await LIVE.db.collection('basket').doc(it.id).delete();if(it.asset&&LIVE.as)LIVE.as.delete(it.asset).catch(()=>{})}catch(e){liveErr(e)}},
+ async shelve(it,i){if(LIVE.mode==='local'){SHOP.basket=SHOP.basket.filter(t=>t.id!==it.id);SHOP.shelf[i]=it;shopSave();return}
+  const {t,...item}=it;try{if(LIVE.mode==='fb'){await fbReq('shelf/s'+i,'PUT',item);await fbReq('basket/'+it.id,'DELETE');return}
+   await LIVE.db.doc('shelf/s'+i).set({item});await LIVE.db.collection('basket').doc(it.id).delete()}catch(e){liveErr(e)}},
+ async unshelve(i){const it=SHOP.shelf[i];if(!it)return;if(LIVE.mode==='local'){SHOP.shelf[i]=null;SHOP.basket.push(it);shopSave();return}
+  try{if(LIVE.mode==='fb'){await fbReq('basket/'+it.id,'PUT',{...it,t:Date.now()});await fbReq('shelf/s'+i,'DELETE');return}
+   await LIVE.db.collection('basket').doc(it.id).set({...it,t:Date.now()});await LIVE.db.doc('shelf/s'+i).delete()}catch(e){liveErr(e)}},
+ async sell(i){const it=SHOP.shelf[i];if(!it)return 0;if(LIVE.mode==='local'){SHOP.shelf[i]=null;SHOP.coins+=it.price;shopSave();return it.price}
+  try{if(LIVE.mode==='fb'){await fbReq('shelf/s'+i,'DELETE');await fbReq('coins','PUT',SHOP.coins+it.price);return it.price}
+   await LIVE.db.doc('shelf/s'+i).delete();await LIVE.db.doc('shop/meta').set({coins:SHOP.coins+it.price});if(it.asset&&LIVE.as)LIVE.as.delete(it.asset).catch(()=>{});return it.price}catch(e){liveErr(e);return 0}}};
 function shopSave(){if(LIVE.on)return;try{localStorage.setItem('butter.shop',JSON.stringify({basket:SHOP.basket,shelf:SHOP.shelf,coins:SHOP.coins}))}catch(e){}}
 const svgImg=svg=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(svg))});
 /* photograph a finished creation (canvases, stand and every topping on it) into one picture */
