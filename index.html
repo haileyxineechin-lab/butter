@@ -1214,15 +1214,16 @@ function shopsMsg(t){const m=q('#shopsMsg');if(m)m.textContent=t}
 function openShops(){q('#shops').classList.add('on');renderShops()}function closeShops(){q('#shops').classList.remove('on')}
 function renderShops(){const L=q('#shopList');if(!L)return;q('#meName').value=NET.name||'';
  if(!NET.ok){L.innerHTML=`<p class="invempty">Shops need the internet version of butter — open <a href="https://haileyxineechin-lab.github.io/butter/" target="_blank" rel="noopener">haileyxineechin-lab.github.io/butter</a>.</p>`;return}
+ if(NET.dbOk===false){L.innerHTML='<p class="invempty">You’re signed in, but the shop database isn’t switched on yet (its rules need updating in Firebase).</p>';return}
  const ids=Object.keys(NET.shops);L.innerHTML=(ids.length?'':'<p class="invempty">No shops yet — open your own, or join a friend’s with their code.</p>')+ids.map(id=>{const s=NET.shops[id];
   return`<div class="shoprow${NET.cur===id?' cur':''}"><div><b>${esc(s.name)}</b><span>${s.role==='owner'?'👑 your shop':'🧁 baker'} · code ${esc(id)}</span></div><button class="pill hot" data-enter="${esc(id)}">${NET.cur===id?'Open':'Enter'}</button>${s.role!=='owner'?`<button class="pill" data-leave="${esc(id)}">Leave</button>`:''}</div>`}).join('');
  L.querySelectorAll('[data-enter]').forEach(b=>b.onclick=()=>enterShop(b.dataset.enter).catch(()=>shopsMsg('Couldn’t open that shop.')));
  L.querySelectorAll('[data-leave]').forEach(b=>b.onclick=()=>leaveShop(b.dataset.leave))}
 function inviteLink(){return location.origin+location.pathname+'#shop-'+NET.cur}
 async function copyInvite(){const l=inviteLink();try{await navigator.clipboard.writeText(l);say('Invite link copied — send it to your friends ♡','#shint')}catch(e){say('Invite link: '+l,'#shint')}}
-async function goOnline(){try{await token();NET.ok=true;await loadMe();
+async function goOnline(){try{await token()}catch(e){NET.ok=false;renderShops();return}NET.ok=true;try{await loadMe();NET.dbOk=true;
   const m=location.hash.match(/^#shop-([A-Z0-9]{6})$/i);if(m){await joinShop(m[1]);history.replaceState(null,'',location.pathname);return}
-  const cur=lsGet('butter.cur');if(cur&&NET.shops[cur])await enterShop(cur).catch(()=>{});}catch(e){NET.ok=false;renderShops()}}
+  const cur=lsGet('butter.cur');if(cur&&NET.shops[cur])await enterShop(cur).catch(()=>{});}catch(e){NET.dbOk=false;renderShops()}}
 async function useClaudeDb(){try{if(typeof claude==='undefined'||!claude.use)return;const db=await claude.use('db');if(!db)return;LIVE.db=db;LIVE.as=await claude.use('assets');if(NET.cur)return;LIVE.mode='db';
  const fail=e=>console.warn('shop sync',e&&e.code);
  db.collection('basket').orderBy('t').onSnapshot(sn=>{SHOP.basket=sn.docs.map(d=>({...d.data(),id:d.id}));shopRefresh()},fail);
