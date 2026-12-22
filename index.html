@@ -198,6 +198,11 @@ body.holding #stands .cake{cursor:none}
 .shoptray{display:flex;gap:12px;overflow-x:auto;justify-content:center;flex-wrap:wrap;width:min(980px,94vw);margin:0 auto;padding:12px;border-radius:20px;background:rgba(255,255,255,.75);min-height:90px}
 .trayit{position:relative;width:92px;display:flex;flex-direction:column;align-items:center;cursor:grab;touch-action:none;font:900 12px var(--round);color:#c45a7a}
 .trayit img{width:92px;height:80px;object-fit:contain;pointer-events:none;filter:drop-shadow(0 4px 4px rgba(60,25,10,.3))}
+#bin{position:fixed;left:18px;bottom:18px;z-index:55;border:0;background:rgba(255,255,255,.92);border-radius:22px;padding:6px 12px 8px;box-shadow:0 10px 22px -10px rgba(60,40,40,.55);display:none;flex-direction:column;align-items:center;font:800 13px var(--round);color:var(--ink);cursor:default;transition:transform .15s,background .15s}
+body:has(#table[data-scene="top"]) #bin,body:has(#table[data-scene="ctop"]) #bin{display:flex}
+#bin.hot{transform:scale(1.18);background:#ffe1e8}
+.undoBtn:disabled,.redoBtn:disabled{opacity:.45;cursor:default}
+#liveTag{font:800 11px var(--round);color:#2f9e5b;margin-left:8px;vertical-align:middle}
 .bottlerow{flex-basis:100%;display:flex;justify-content:center;align-items:flex-end;gap:18px;margin-top:6px}.bottle.dish{height:58px;align-self:flex-end}.bottle.dish img{filter:drop-shadow(0 4px 3px rgba(60,30,30,.3))}.jar img{max-width:74px;object-fit:contain}
 .bottle img,.bag img{width:100%;display:block;pointer-events:none}.bottle{width:auto;height:96px}.bottle img{height:100%;width:auto}
 .jar img{height:66px;width:auto;display:block;margin:auto;filter:drop-shadow(0 5px 4px rgba(60,30,30,.25))}.jar{width:auto;min-width:54px}.jar>svg{width:57px!important;height:66px!important}
@@ -234,7 +239,8 @@ button,.chip{font:inherit;cursor:pointer}
   <nav class="nav"><button data-go="start">🏠 Menu</button><button data-go="s1" id="n1">1 · Bake</button><button data-go="s2" id="n2">2 · Top it</button></nav>
   <button id="shopBtn" title="Shop" aria-label="Open the shop"><svg viewBox="0 0 64 60" width="46" height="44"><path d="M8 26h48v30H8z" fill="#fff6ee" stroke="#c45a7a" stroke-width="2.5"/><path d="M26 56V38h12v18" fill="#f9c9d6" stroke="#c45a7a" stroke-width="2.5"/><rect x="12" y="32" width="10" height="9" rx="1.5" fill="#bfe3ff" stroke="#c45a7a" stroke-width="2"/><rect x="42" y="32" width="10" height="9" rx="1.5" fill="#bfe3ff" stroke="#c45a7a" stroke-width="2"/><path d="M4 14l6-10h44l6 10z" fill="#c45a7a"/><g fill="#fff"><path d="M4 14h8v8a4 4 0 0 1-8 0z" fill="#e86d92" stroke="#c45a7a" stroke-width="1.2"/><path d="M12 14h8v8a4 4 0 0 1-8 0z" fill="#fff" stroke="#c45a7a" stroke-width="1.2"/><path d="M20 14h8v8a4 4 0 0 1-8 0z" fill="#e86d92" stroke="#c45a7a" stroke-width="1.2"/><path d="M28 14h8v8a4 4 0 0 1-8 0z" fill="#fff" stroke="#c45a7a" stroke-width="1.2"/><path d="M36 14h8v8a4 4 0 0 1-8 0z" fill="#e86d92" stroke="#c45a7a" stroke-width="1.2"/><path d="M44 14h8v8a4 4 0 0 1-8 0z" fill="#fff" stroke="#c45a7a" stroke-width="1.2"/><path d="M52 14h8v8a4 4 0 0 1-8 0z" fill="#e86d92" stroke="#c45a7a" stroke-width="1.2"/></g></svg><span class="bcount"></span></button>
   <button id="basket" title="Basket — your saved bakes" aria-label="Open basket"><svg viewBox="0 0 90 70" width="92" height="72"><path d="M22 30C22 6 68 6 68 30" fill="none" stroke="#8a5a2b" stroke-width="6" stroke-linecap="round"/><path d="M22 30C22 9 68 9 68 30" fill="none" stroke="#c48a4c" stroke-width="2.5"/><path d="M6 30h78l-9 34H15z" fill="#c4874a"/><g stroke="#8a5a2b" stroke-width="2" opacity=".75"><path d="M10 30l3.0 34"/><path d="M17 30l2.6 34"/><path d="M24 30l2.2 34"/><path d="M31 30l1.8 34"/><path d="M38 30l1.4 34"/><path d="M45 30l1.0 34"/><path d="M52 30l0.6 34"/><path d="M59 30l0.2 34"/><path d="M66 30l-0.2 34"/><path d="M73 30l-0.6 34"/><path d="M80 30l-1.0 34"/></g><g stroke="#e2b07a" stroke-width="3" opacity=".8"><path d="M8 38h74M10 47h70M12 56h66"/></g><rect x="4" y="27" width="82" height="7" rx="3.5" fill="#a76b34"/></svg><b>Basket</b><span class="bcount"></span></button>
-  <div id="inv"><div class="invbox"><div class="invh"><h3>🧺 Your basket</h3><button class="pill" id="invShop">Go to shop →</button><button class="x" id="invClose" title="Close">×</button></div><div id="invgrid"></div></div></div>
+  <button id="bin" title="Dustbin — drop a topping here to throw it away" aria-label="Dustbin"><svg viewBox="0 0 64 76" width="58" height="68"><defs><linearGradient id="binG" x1="0" x2="1"><stop offset="0" stop-color="#9aa3ad"/><stop offset=".45" stop-color="#e3e8ee"/><stop offset="1" stop-color="#8d96a0"/></linearGradient></defs><rect x="25" y="2" width="14" height="6" rx="3" fill="#7d8690"/><rect x="5" y="7" width="54" height="9" rx="3" fill="url(#binG)" stroke="#6f7882"/><path d="M9 17h46l-5 55H14z" fill="url(#binG)" stroke="#6f7882"/><g stroke="#7d8690" stroke-width="2.4" stroke-linecap="round"><path d="M22 26l2 38M32 26v38M42 26l-2 38"/></g></svg><b>Bin</b></button>
+  <div id="inv"><div class="invbox"><div class="invh"><h3>🧺 Basket <small id="liveTag">saved on this computer</small></h3><button class="pill" id="invShop">Go to shop →</button><button class="x" id="invClose" title="Close">×</button></div><div id="invgrid"></div></div></div>
  </header>
 
  <section class="scene" id="sc-start"><p class="ask sh">what are we baking today?</p>
@@ -265,7 +271,7 @@ button,.chip{font:inherit;cursor:pointer}
    <div class="plates" id="plates"></div>
    <div class="side"><p class="sh">top it · drag from a bowl</p><div class="bowls" id="bowls"></div></div>
   </div>
-  <div class="btns"><button class="pill" data-go="bake">← Back to the toaster</button><div class="sizer"><button class="pill" data-z="-1" aria-label="Smaller">−</button><span>size</span><button class="pill" data-z="1" aria-label="Bigger">+</button></div><button class="pill" id="wipe">Wipe toast</button><button class="pill hot" id="fresh">Start fresh</button></div>
+  <div class="btns"><button class="pill" data-go="bake">← Back to the toaster</button><button class="pill undoBtn" title="Undo (Ctrl+Z)">↶ Undo</button><button class="pill redoBtn" title="Redo (Ctrl+Y)">↷ Redo</button><div class="sizer"><button class="pill" data-z="-1" aria-label="Smaller">−</button><span>size</span><button class="pill" data-z="1" aria-label="Bigger">+</button></div><button class="pill" id="wipe">Wipe toast</button><button class="pill hot" id="fresh">Start fresh</button></div>
   <div class="hint" id="hint2">Squeeze a bottle over your toast, spread with the knife, then pile on toppings. Double-click a topping to remove it.</div>
  </section>
 
@@ -293,7 +299,7 @@ button,.chip{font:inherit;cursor:pointer}
    <div class="plates" id="stands"></div>
    <div class="side"><p class="sh">top it · drag from a bowl</p><div class="bowls" id="cbowls"></div></div>
   </div>
-  <div class="btns"><button class="pill" data-go="cbake">← Back to the oven</button><div class="sizer"><button class="pill" data-z="-1" aria-label="Smaller">−</button><span>size</span><button class="pill" data-z="1" aria-label="Bigger">+</button></div><button class="pill" id="cwipe">Wipe cakes</button><button class="pill hot" id="cfresh">Start fresh</button></div>
+  <div class="btns"><button class="pill" data-go="cbake">← Back to the oven</button><button class="pill undoBtn" title="Undo (Ctrl+Z)">↶ Undo</button><button class="pill redoBtn" title="Redo (Ctrl+Y)">↷ Redo</button><div class="sizer"><button class="pill" data-z="-1" aria-label="Smaller">−</button><span>size</span><button class="pill" data-z="1" aria-label="Bigger">+</button></div><button class="pill" id="cwipe">Wipe cakes</button><button class="pill hot" id="cfresh">Start fresh</button></div>
   <div class="hint" id="chint2">Tap a frosting jar and spread with the spatula, click a piping bag and hold to squeeze, then add toppings. Double-click a topping to remove it.</div>
  </section>
 
@@ -560,7 +566,7 @@ function makeSlice(b){
  _s=(Math.random()*1e9|0)+1;const seed=_s;
  const ph=SLP[b.k],c=ph&&ph.complete&&ph.naturalWidth?photoSlice(ph):procSlice(b);
  const cv=cnv(),el=document.createElement('div');el.className='slice';el.appendChild(cv);
- const sl={b,base:c,cv,el,seed,lvl:0,state:'raw'};paintToast(sl,0);addX(el,()=>removeSlice(sl));addSave(el,()=>toBasket(el,'toast',b.name.replace(' loaf','')+' toast',()=>removeSlice(sl)));
+ const sl={b,base:c,cv,el,seed,lvl:0,state:'raw'};paintToast(sl,0);addX(el,()=>removeSlice(sl));addSave(el,()=>toBasket(el,'toast',b.name.replace(' loaf','')+' toast',()=>{histPurge(sl);removeSlice(sl)}));
  el.addEventListener('pointerdown',e=>grabSlice(e,sl));return sl}
 const SLP={};['pan','boule','buns','rolls','baguette'].forEach(k=>SLP[k]=Object.assign(new Image(),{src:PH['slice_'+k]}));
 function photoSlice(im){const c=cnv(),x=c.getContext('2d'),s=Math.min(276/im.width,276/im.height);x.drawImage(im,(SZ-im.width*s)/2,(SZ-im.height*s)/2+4,im.width*s,im.height*s);return c}
@@ -935,7 +941,7 @@ function creamify(x,c,K,topF){const T=phImg('tex_cream');if(!T.complete||!T.natu
 const hexA2=(h,l,a)=>shade(h,l).replace('rgb','rgba').replace(')',`,${a})`);
 function makeCake(shape){const ck={shape,type:shape==='cup'?'cup':C.type,F:FLAV[C.fi],fill:0,bake:0,rise:0,tin:true,h:64,seed:(Math.random()*1e9|0)+1,base:cnv2(),cv:cnv2(),state:'tin'};
  ck.el=document.createElement('div');ck.el.className='cake';ck.el.appendChild(ck.cv);drawCake(ck);
- ck.el.addEventListener('pointerdown',e=>grabCake(e,ck));addX(ck.el,()=>removeCake(ck));addSave(ck.el,()=>toBasket(ck.el.closest('.standwrap')||ck.el,ck.shape==='cup'?'cupcake':'cake',ck.F[0]+(ck.shape==='cup'?' cupcake':' '+(CTYPES.find(t=>t[0]===ck.type)||[0,'cake'])[1].toLowerCase()),()=>removeCake(ck)));return ck}
+ ck.el.addEventListener('pointerdown',e=>grabCake(e,ck));addX(ck.el,()=>removeCake(ck));addSave(ck.el,()=>toBasket(ck.el.closest('.standwrap')||ck.el,ck.shape==='cup'?'cupcake':'cake',ck.F[0]+(ck.shape==='cup'?' cupcake':' '+(CTYPES.find(t=>t[0]===ck.type)||[0,'cake'])[1].toLowerCase()),()=>{histPurge(ck);removeCake(ck)}));return ck}
 
 /* ---------- scene 1: mix & bake ---------- */
 const MIXER=()=>`<div class="mixwrap"><img src="${PH.bowl}" alt=""><div class="batc" style="-webkit-mask-image:url(${PH.batter});mask-image:url(${PH.batter})"></div></div>`;
@@ -1127,7 +1133,30 @@ function initCakeShop(){
 /* ================= basket (inventory) + shop ================= */
 const SHOP={basket:[],shelf:Array(12).fill(null),coins:0,open:false,timer:null,back:'start'};
 try{const s=JSON.parse(localStorage.getItem('butter.shop')||'null');if(s){SHOP.basket=s.basket||[];SHOP.shelf=(s.shelf||[]).concat(Array(12).fill(null)).slice(0,12);SHOP.coins=s.coins||0}}catch(e){}
-function shopSave(){try{localStorage.setItem('butter.shop',JSON.stringify({basket:SHOP.basket,shelf:SHOP.shelf,coins:SHOP.coins}))}catch(e){}}
+/* ---- shared, live store: everyone who opens this page in Claude shares one basket, shelf and till ---- */
+const LIVE={db:null,as:null,on:false,ro:false};
+function shopRefresh(){shopBadge();if(q('#inv').classList.contains('on'))renderInv();if(A.scene==='shop')renderShop();const l=q('#liveTag');if(l)l.textContent=LIVE.on?(LIVE.ro?'● live · view only':'● live · shared basket'):'saved on this computer'}
+(async function goLive(){try{if(typeof claude==='undefined'||!claude.use)return;const db=await claude.use('db');if(!db)return;LIVE.db=db;LIVE.as=await claude.use('assets');
+ const fail=e=>{console.warn('shop sync',e&&e.code)};
+ db.collection('basket').orderBy('t').onSnapshot(sn=>{LIVE.on=true;SHOP.basket=sn.docs.map(d=>({...d.data(),id:d.id}));shopRefresh()},fail);
+ db.collection('shelf').onSnapshot(sn=>{LIVE.on=true;const sh=Array(12).fill(null);sn.docs.forEach(d=>{const i=+d.id.slice(1),v=d.data();if(v&&v.item&&i>=0&&i<12)sh[i]={...v.item}});SHOP.shelf=sh;shopRefresh()},fail);
+ db.doc('shop/meta').onSnapshot(sn=>{LIVE.on=true;SHOP.coins=sn.exists?(+sn.data().coins||0):0;shopRefresh()},fail)}catch(e){console.warn(e)}})();
+const dataBlob=u=>{const [h,b]=u.split(',');const bin=atob(b),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:h.slice(5).split(';')[0]})};
+function liveErr(e){if(e&&e.code==='invalid_argument'){LIVE.ro=true;say('You can look at the shared basket, but only people the owner lets contribute can change it.',A.scene==='shop'?'#shint':A.scene==='top'?'#hint2':'#chint2');shopRefresh();return}
+ say(e&&e.code==='quota_exceeded'?'The shared basket is full — sell or throw some things away first.':'Couldn’t reach the shared basket — try again in a moment.',A.scene==='shop'?'#shint':A.scene==='top'?'#hint2':'#chint2')}
+const ST={
+ async add(it){if(!LIVE.on){SHOP.basket.push(it);shopSave();return true}
+  try{if(LIVE.as&&it.img.startsWith('data:')){const up=await LIVE.as.upload(dataBlob(it.img));it.img='/_blob/'+up.id;it.asset=up.id}
+   await LIVE.db.collection('basket').doc(it.id).set({...it,t:Date.now()});return true}catch(e){liveErr(e);return false}},
+ async toss(it){if(!LIVE.on){SHOP.basket=SHOP.basket.filter(t=>t.id!==it.id);shopSave();return}
+  try{await LIVE.db.collection('basket').doc(it.id).delete();if(it.asset&&LIVE.as)LIVE.as.delete(it.asset).catch(()=>{})}catch(e){liveErr(e)}},
+ async shelve(it,i){if(!LIVE.on){SHOP.basket=SHOP.basket.filter(t=>t.id!==it.id);SHOP.shelf[i]=it;shopSave();return}
+  try{const {t,...item}=it;await LIVE.db.doc('shelf/s'+i).set({item});await LIVE.db.collection('basket').doc(it.id).delete()}catch(e){liveErr(e)}},
+ async unshelve(i){const it=SHOP.shelf[i];if(!it)return;if(!LIVE.on){SHOP.shelf[i]=null;SHOP.basket.push(it);shopSave();return}
+  try{await LIVE.db.collection('basket').doc(it.id).set({...it,t:Date.now()});await LIVE.db.doc('shelf/s'+i).delete()}catch(e){liveErr(e)}},
+ async sell(i){const it=SHOP.shelf[i];if(!it)return 0;if(!LIVE.on){SHOP.shelf[i]=null;SHOP.coins+=it.price;shopSave();return it.price}
+  try{await LIVE.db.doc('shelf/s'+i).delete();await LIVE.db.doc('shop/meta').set({coins:SHOP.coins+it.price});if(it.asset&&LIVE.as)LIVE.as.delete(it.asset).catch(()=>{});return it.price}catch(e){liveErr(e);return 0}}};
+function shopSave(){if(LIVE.on)return;try{localStorage.setItem('butter.shop',JSON.stringify({basket:SHOP.basket,shelf:SHOP.shelf,coins:SHOP.coins}))}catch(e){}}
 const svgImg=svg=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(svg))});
 /* photograph a finished creation (canvases, stand and every topping on it) into one picture */
 async function snapshot(root){const R=root.getBoundingClientRect(),S=2,c=document.createElement('canvas');c.width=Math.ceil(R.width*S);c.height=Math.ceil(R.height*S);
@@ -1150,13 +1179,14 @@ async function snapshot(root){const R=root.getBoundingClientRect(),S=2,c=documen
  for(let y=0;y<c.height;y+=2)for(let X=0;X<c.width;X+=2)if(d[(y*c.width+X)*4+3]>12){if(X<x0)x0=X;if(X>x1)x1=X;if(y<y0)y0=y;if(y>y1)y1=y}
  if(x1<=x0)return null;const sc=Math.min(1,300/Math.max(x1-x0,y1-y0)),o=document.createElement('canvas');o.width=Math.round((x1-x0)*sc);o.height=Math.round((y1-y0)*sc);
  o.getContext('2d').drawImage(c,x0,y0,x1-x0,y1-y0,0,0,o.width,o.height);let u=o.toDataURL('image/webp',.86);if(!u.startsWith('data:image/webp'))u=o.toDataURL('image/png');return{img:u,w:o.width,h:o.height}}
+const safeSrc=u=>(typeof u==='string'&&(u.startsWith('data:image/')||u.startsWith('/_blob/')||u.startsWith('https://')))?u:'';
 function priceOf(kind,n){return({toast:3,cake:14,cupcake:4})[kind]+Math.min(6,Math.round(n*.5))}
 async function toBasket(root,kind,name,done){const btn=root.querySelector('.save');if(btn)btn.disabled=true;const n=root.querySelectorAll('.item').length,p=await snapshot(root);if(!p)return;
- const it={id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),kind,name,price:priceOf(kind,n),...p};SHOP.basket.push(it);shopSave();
+ const it={id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),kind,name,price:priceOf(kind,n),...p};if(!await ST.add(it)){if(btn)btn.disabled=false;return}
  const from=root.getBoundingClientRect(),to=q('#basket').getBoundingClientRect(),g=new Image();g.src=p.img;g.className='flyer';
  Object.assign(g.style,{left:from.left+'px',top:from.top+'px',width:from.width+'px'});document.body.appendChild(g);
  g.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${to.left+to.width/2-from.left-from.width/2}px,${to.top+to.height/2-from.top-from.height/2}px) scale(.12)`,opacity:.4}],{duration:650,easing:'cubic-bezier(.5,0,.6,1)'}).onfinish=()=>{g.remove();bump()};
- done();say(`Saved to your basket ♡ — take it to the shop (top right) to sell.`,A.scene==='top'?'#hint2':'#chint2')}
+ done();shopBadge();say(`Saved to ${LIVE.on?'the shared':'your'} basket ♡ — take it to the shop (top right) to sell.`,A.scene==='top'?'#hint2':'#chint2')}
 function bump(){shopBadge();const b=q('#basket');b.animate([{transform:'scale(1)'},{transform:'scale(1.15) rotate(-4deg)'},{transform:'scale(1)'}],{duration:350})}
 function addSave(el,fn){const b=document.createElement('button');b.className='save';b.innerHTML='🧺 Save';b.title='Save to basket';
  b.onpointerdown=e=>e.stopPropagation();b.onclick=e=>{e.stopPropagation();fn()};el.appendChild(b)}
@@ -1164,21 +1194,21 @@ function shopBadge(){const n=SHOP.basket.length;document.querySelectorAll('.bcou
 /* basket = inventory popup */
 function openBasket(){const P=q('#inv');P.classList.add('on');renderInv()}
 function renderInv(){const G=q('#invgrid');G.innerHTML=SHOP.basket.length?'':'<p class="invempty">Your basket is empty. Press <b>🧺 Save</b> under a finished toast, cake or cupcake.</p>';
- SHOP.basket.forEach(it=>{const d=document.createElement('div');d.className='invc';d.innerHTML=`<img src="${it.img}" alt=""><b>${it.name}</b><span>$${it.price}</span><button class="x" title="Throw away">×</button>`;
-  d.querySelector('.x').onclick=()=>{SHOP.basket=SHOP.basket.filter(t=>t!==it);shopSave();renderInv();shopBadge()};G.appendChild(d)})}
+ SHOP.basket.forEach(it=>{const d=document.createElement('div');d.className='invc';d.innerHTML=`<img alt=""><b></b><span></span><button class="x" title="Throw away">×</button>`;d.querySelector('img').src=safeSrc(it.img);d.querySelector('span').textContent='$'+(+it.price||0);
+  d.querySelector('b').textContent=it.name;d.querySelector('.x').onclick=async()=>{await ST.toss(it);renderInv();shopBadge()};G.appendChild(d)})}
 /* the shop */
 function renderShop(){const S=q('#shelves');S.innerHTML='';for(let r=0;r<3;r++){const row=document.createElement('div');row.className='shelfline';
   for(let k=0;k<4;k++){const i=r*4+k,it=SHOP.shelf[i],s=document.createElement('div');s.className='slot'+(it?' full':'');s.dataset.i=i;
-   if(it){s.innerHTML=`<img src="${it.img}" alt="${it.name}"><span class="ptag">$${it.price}</span>`;s.title=`${it.name} · click to take back`;
-    s.onclick=()=>{SHOP.basket.push(it);SHOP.shelf[i]=null;shopSave();renderShop()}}
+   if(it){s.innerHTML=`<img alt=""><span class="ptag"></span>`;s.querySelector('img').src=safeSrc(it.img);s.querySelector('.ptag').textContent='$'+(+it.price||0);s.title=String(it.name)+' · click to take back';
+    s.onclick=async()=>{await ST.unshelve(i);renderShop()}}
    else s.innerHTML='<span class="free">empty</span>';row.appendChild(s)}S.appendChild(row)}
  const T=q('#shoptray');T.innerHTML=SHOP.basket.length?'':'<span class="invempty">Basket empty — bake something and press 🧺 Save on the decorate page.</span>';
- SHOP.basket.forEach(it=>{const d=document.createElement('div');d.className='trayit';d.innerHTML=`<img src="${it.img}" alt=""><span>$${it.price}</span>`;d.title=it.name+' · drag onto a shelf, or click';
+ SHOP.basket.forEach(it=>{const d=document.createElement('div');d.className='trayit';d.innerHTML=`<img alt=""><span></span>`;d.querySelector('img').src=safeSrc(it.img);d.querySelector('span').textContent='$'+(+it.price||0);d.title=String(it.name)+' · drag onto a shelf, or click';
   d.onpointerdown=e=>dragToShelf(e,it,d);T.appendChild(d)});
  q('#coins').textContent=SHOP.coins;shopBadge();const ob=q('#openShop');ob.textContent=SHOP.open?'🔒 Close shop':'☀ Open shop';ob.classList.toggle('hot',!SHOP.open)}
-function putOnShelf(it,i){if(i==null)i=SHOP.shelf.findIndex(s=>!s);if(i<0||SHOP.shelf[i]){say('The shelves are full!','#shint');return}
- SHOP.basket=SHOP.basket.filter(t=>t!==it);SHOP.shelf[i]=it;shopSave();renderShop()}
-function dragToShelf(e,it,src){e.preventDefault();const g=new Image();g.src=it.img;g.className='flyer';const w=src.offsetWidth*1.4;Object.assign(g.style,{width:w+'px',left:e.clientX-w/2+'px',top:e.clientY-w/2+'px'});document.body.appendChild(g);
+async function putOnShelf(it,i){if(i==null)i=SHOP.shelf.findIndex(s=>!s);if(i<0||SHOP.shelf[i]){say('The shelves are full!','#shint');return}
+ await ST.shelve(it,i);renderShop()}
+function dragToShelf(e,it,src){e.preventDefault();const g=new Image();g.src=safeSrc(it.img);g.className='flyer';const w=src.offsetWidth*1.4;Object.assign(g.style,{width:w+'px',left:e.clientX-w/2+'px',top:e.clientY-w/2+'px'});document.body.appendChild(g);
  let moved=false;const mv=v=>{moved=true;g.style.left=v.clientX-w/2+'px';g.style.top=v.clientY-w/2+'px';document.querySelectorAll('.slot').forEach(s=>s.classList.toggle('hov',!s.classList.contains('full')&&over(s,v)))};
  const up=v=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);g.remove();const s=[...document.querySelectorAll('.slot')].find(s=>over(s,v));document.querySelectorAll('.slot').forEach(s=>s.classList.remove('hov'));
   if(s&&!s.classList.contains('full'))putOnShelf(it,+s.dataset.i);else if(!moved)putOnShelf(it)};addEventListener('pointermove',mv);addEventListener('pointerup',up)}
@@ -1186,13 +1216,57 @@ function toggleShop(){SHOP.open=!SHOP.open;clearInterval(SHOP.timer);
  if(SHOP.open){say('Shop is open! Customers will pick from your shelves ♡','#shint');SHOP.timer=setInterval(sellOne,2600)}else say('Shop closed for now.','#shint');renderShop()}
 function sellOne(){const full=SHOP.shelf.map((s,i)=>s?i:-1).filter(i=>i>=0);if(!full.length){SHOP.open=false;clearInterval(SHOP.timer);say('Sold out! 🎉 Bake more and fill the shelves.','#shint');renderShop();return}
  if(Math.random()<.3)return;const i=full[Math.random()*full.length|0],it=SHOP.shelf[i],s=document.querySelector(`.slot[data-i="${i}"]`);
- SHOP.shelf[i]=null;SHOP.coins+=it.price;shopSave();ding&&ding();
+ ST.sell(i).then(()=>setTimeout(renderShop,900));ding&&ding();
  if(s){const p=document.createElement('div');p.className='sold';p.textContent=`Sold! +$${it.price}`;s.appendChild(p);s.querySelector('img')?.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-30px) scale(.6)'}],{duration:700,fill:'forwards'})}
- setTimeout(renderShop,900)}
+}
 function goShop(){if(A.scene!=='shop')SHOP.back=A.scene;setScene('shop');renderShop()}
 (function initShop(){q('#shopBtn').onclick=goShop;q('#basket').onclick=openBasket;q('#invClose').onclick=()=>q('#inv').classList.remove('on');
  q('#inv').onclick=e=>{if(e.target.id==='inv')q('#inv').classList.remove('on')};q('#invShop').onclick=()=>{q('#inv').classList.remove('on');goShop()};
  q('#openShop').onclick=toggleShop;q('#shopBack').onclick=()=>setScene(SHOP.back||'start');shopBadge()})();
+
+/* ================= undo / redo + dustbin ================= */
+const HIST={undo:[],redo:[],pend:null,busy:false};
+const cloneCv=c=>{if(!c)return null;const d=document.createElement('canvas');d.width=c.width;d.height=c.height;d.getContext('2d').drawImage(c,0,0);return d};
+const itemsOf=host=>[...host.querySelectorAll(':scope > .item')].map(i=>i.outerHTML);
+function capture(){return{
+ scene:A.scene,tray:A.tray.slice(),rack:C.rack.slice(),
+ slices:A.tray.map(sl=>({sl,strokes:JSON.parse(JSON.stringify(sl.strokes||[])),lay:sl.lay?Object.fromEntries(Object.entries(sl.lay).map(([k,L])=>[k,{m:cloneCv(L.m),d:cloneCv(L.d),c:L.c}])):null,items:itemsOf(sl.el)})),
+ cakes:C.rack.map(ck=>({ck,frost:cloneCv(ck.frost),pipe:cloneCv(ck.pipeRaw),done:ck.done,dabs:ck.dabs,items:itemsOf(ck.el)}))}}
+function wireHosted(el){el.onpointerdown=e=>{e.preventDefault();unhost(el);startDrag(el,e);el.addEventListener('pointerup',()=>host(el),{once:true})};el.ondblclick=()=>el.remove()}
+function putItems(host,list){host.querySelectorAll(':scope > .item').forEach(i=>i.remove());list.forEach(h=>{const t=document.createElement('div');t.innerHTML=h;const el=t.firstElementChild;el.classList.remove('drag');wireHosted(el);host.appendChild(el)})}
+function restore(S){A.tray=S.tray.slice();C.rack=S.rack.slice();
+ S.slices.forEach(s=>{const sl=s.sl;sl.strokes=JSON.parse(JSON.stringify(s.strokes));sl.lay=s.lay?Object.fromEntries(Object.entries(s.lay).map(([k,L])=>[k,{m:cloneCv(L.m),d:cloneCv(L.d),c:L.c}])):null;composeSlice(sl);putItems(sl.el,s.items)});
+ S.cakes.forEach(s=>{const ck=s.ck;ck.frost=cloneCv(s.frost);ck.done=s.done;ck.dabs=s.dabs;ck.swirling=0;
+  if(ck.pipeRaw){const x=ck.pipeRaw.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,ck.pipeRaw.width,ck.pipeRaw.height);if(s.pipe)x.drawImage(s.pipe,0,0);maskPipe(ck)}
+  compose(ck);putItems(ck.el,s.items)});
+ if(A.scene==='top')renderPlates();if(A.scene==='ctop')renderStands();updateUI&&updateUI();updateCake&&updateCake()}
+/* a cheap fingerprint, so clicks that changed nothing don't fill the history */
+function sig(){const t=document.createElement('canvas');t.width=24;t.height=20;const x=t.getContext('2d');let s=A.tray.length+'|'+C.rack.length+'|';
+ const add=c=>{if(!c)return;x.clearRect(0,0,24,20);x.drawImage(c,0,0,24,20);const d=x.getImageData(0,0,24,20).data;let h=0;for(let i=0;i<d.length;i+=3)h=(h*31+d[i])|0;s+=h+','};
+ A.tray.forEach(sl=>{add(sl.cv);s+=itemsOf(sl.el).join('').length+';'+[...sl.el.querySelectorAll(':scope>.item')].map(i=>i.style.left+i.style.top).join('')});
+ C.rack.forEach(ck=>{add(ck.cv);add(ck.pipe);s+=itemsOf(ck.el).join('').length+';'+[...ck.el.querySelectorAll(':scope>.item')].map(i=>i.style.left+i.style.top).join('')});return s}
+function settle(){const p=HIST.pend;if(!p)return;HIST.pend=null;clearTimeout(p.t);if(sig()!==p.sig){HIST.undo.push(p.state);if(HIST.undo.length>40)HIST.undo.shift();HIST.redo=[]}histUI()}
+function record(){if(HIST.busy)return;settle();HIST.pend={state:capture(),sig:sig(),t:0}}
+function settleSoon(ms){const p=HIST.pend;if(!p)return;clearTimeout(p.t);p.t=setTimeout(settle,ms)}
+function undo(){settle();const S=HIST.undo.pop();if(!S){say('Nothing to undo.',A.scene==='top'?'#hint2':'#chint2');return}HIST.busy=true;HIST.redo.push(capture());restore(S);HIST.busy=false;histUI()}
+function redo(){settle();const S=HIST.redo.pop();if(!S){say('Nothing to redo.',A.scene==='top'?'#hint2':'#chint2');return}HIST.busy=true;HIST.undo.push(capture());restore(S);HIST.busy=false;histUI()}
+function histPurge(obj){const f=S=>{S.tray=S.tray.filter(t=>t!==obj);S.rack=S.rack.filter(t=>t!==obj);S.slices=S.slices.filter(s=>s.sl!==obj);S.cakes=S.cakes.filter(s=>s.ck!==obj)};HIST.undo.forEach(f);HIST.redo.forEach(f);if(HIST.pend)f(HIST.pend.state)}
+function histUI(){document.querySelectorAll('.undoBtn').forEach(b=>b.disabled=!HIST.undo.length&&!HIST.pend);document.querySelectorAll('.redoBtn').forEach(b=>b.disabled=!HIST.redo.length)}
+(function initHist(){
+ const inDeco=e=>(A.scene==='top'||A.scene==='ctop')&&!e.target.closest('.nav,.undoBtn,.redoBtn,.save,.sizer,#shopBtn,#basket,#inv,#bin');
+ addEventListener('pointerdown',e=>{if(inDeco(e))record()},true);
+ addEventListener('pointerup',()=>settleSoon(1500),true);
+ addEventListener('dblclick',()=>settleSoon(300),true);
+ document.querySelectorAll('.undoBtn').forEach(b=>b.onclick=undo);document.querySelectorAll('.redoBtn').forEach(b=>b.onclick=redo);
+ addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||(A.scene!=='top'&&A.scene!=='ctop'))return;const k=e.key.toLowerCase();
+  if(k==='z'&&!e.shiftKey){e.preventDefault();undo()}else if(k==='y'||(k==='z'&&e.shiftKey)){e.preventDefault();redo()}});
+ /* dustbin: drop any topping you have picked up onto it to throw it away */
+ const bin=q('#bin');
+ addEventListener('pointermove',e=>{const d=document.querySelector('.item.drag');bin.classList.toggle('hot',!!d&&over(bin,e,10))},true);
+ addEventListener('pointerup',e=>{const d=document.querySelector('.item.drag');bin.classList.remove('hot');if(!d||!over(bin,e,10))return;
+  d.style.transition='none';d.animate([{opacity:1,transform:getComputedStyle(d).transform},{opacity:0,transform:'translate(-50%,-50%) scale(.2)'}],{duration:220});
+  setTimeout(()=>d.remove(),200);bin.animate([{transform:'rotate(0)'},{transform:'rotate(-9deg)'},{transform:'rotate(7deg)'},{transform:'rotate(0)'}],{duration:380});clunk&&clunk(.4)},true);
+ histUI()})();
 
 render();shelf();
 </script></body></html>
