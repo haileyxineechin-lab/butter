@@ -204,6 +204,20 @@ body:has(#table[data-scene="top"]) #bin,body:has(#table[data-scene="ctop"]) #bin
 .liveTag.off{color:#9a7f86}
 .undoBtn:disabled,.redoBtn:disabled{opacity:.45;cursor:default}
 #liveTag,.liveTag{font:800 11px var(--round);color:#2f9e5b;letter-spacing:0;text-shadow:none;background:#fff;border-radius:999px;padding:2px 8px;margin-left:8px;vertical-align:middle}
+#shops{position:fixed;inset:0;z-index:80;background:rgba(80,40,50,.35);display:none;place-items:center}#shops.on{display:grid}
+.melbl{display:flex;align-items:center;gap:10px;margin:12px 0;font:800 14px var(--round);color:var(--ink)}
+#shops input{font:700 16px var(--round);padding:9px 12px;border-radius:12px;border:2px solid #f0d3da;background:#fff;color:var(--ink);min-width:0}
+#shopList{display:flex;flex-direction:column;gap:10px}
+.shoprow{display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:10px 14px;box-shadow:0 4px 10px -6px rgba(90,40,50,.4)}.shoprow.cur{outline:2px solid #e86d92}
+.shoprow>div{flex:1;display:flex;flex-direction:column}.shoprow b{font:900 16px var(--round);color:var(--ink)}.shoprow span{font:700 12px var(--round);color:var(--soft)}
+.shopacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:16px}
+.shopacts>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff;border-radius:16px;padding:12px}.shopacts b{width:100%;font:900 14px var(--round);color:var(--ink)}.shopacts input{flex:1}
+#shopsMsg{min-height:1.2em;font:800 13px var(--round);color:#c45a7a;margin:10px 0}
+.shopmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}#shopCode{font:900 13px var(--round);color:#8a6a72;background:#fff;border-radius:8px;padding:4px 8px;letter-spacing:.08em}
+.shopmeta .pill{padding:7px 14px;font-size:13px}
+#members{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.mchip{font:800 12px var(--round);background:#fff;border-radius:999px;padding:3px 10px;color:var(--ink);box-shadow:0 2px 4px rgba(0,0,0,.08)}.mchip.me{background:#ffe1e8}
+#shopLog{width:min(980px,94vw);margin:14px auto 0;padding:10px 16px;list-style:none;background:rgba(255,255,255,.8);border-radius:16px;font:700 13px var(--round);color:var(--ink);max-height:150px;overflow:auto}
+#shopLog li{padding:3px 0;border-bottom:1px dashed #f0d3da}#shopLog li:last-child{border:0}
 .bottlerow{flex-basis:100%;display:flex;justify-content:center;align-items:flex-end;gap:18px;margin-top:6px}.bottle.dish{height:58px;align-self:flex-end}.bottle.dish img{filter:drop-shadow(0 4px 3px rgba(60,30,30,.3))}.jar img{max-width:74px;object-fit:contain}
 .bottle img,.bag img{width:100%;display:block;pointer-events:none}.bottle{width:auto;height:96px}.bottle img{height:100%;width:auto}
 .jar img{height:66px;width:auto;display:block;margin:auto;filter:drop-shadow(0 5px 4px rgba(60,30,30,.25))}.jar{width:auto;min-width:54px}.jar>svg{width:57px!important;height:66px!important}
@@ -241,6 +255,12 @@ button,.chip{font:inherit;cursor:pointer}
   <button id="shopBtn" title="Shop" aria-label="Open the shop"><svg viewBox="0 0 64 60" width="46" height="44"><path d="M8 26h48v30H8z" fill="#fff6ee" stroke="#c45a7a" stroke-width="2.5"/><path d="M26 56V38h12v18" fill="#f9c9d6" stroke="#c45a7a" stroke-width="2.5"/><rect x="12" y="32" width="10" height="9" rx="1.5" fill="#bfe3ff" stroke="#c45a7a" stroke-width="2"/><rect x="42" y="32" width="10" height="9" rx="1.5" fill="#bfe3ff" stroke="#c45a7a" stroke-width="2"/><path d="M4 14l6-10h44l6 10z" fill="#c45a7a"/><g fill="#fff"><path d="M4 14h8v8a4 4 0 0 1-8 0z" fill="#e86d92" stroke="#c45a7a" stroke-width="1.2"/><path d="M12 14h8v8a4 4 0 0 1-8 0z" fill="#fff" stroke="#c45a7a" stroke-width="1.2"/><path d="M20 14h8v8a4 4 0 0 1-8 0z" fill="#e86d92" stroke="#c45a7a" stroke-width="1.2"/><path d="M28 14h8v8a4 4 0 0 1-8 0z" fill="#fff" stroke="#c45a7a" stroke-width="1.2"/><path d="M36 14h8v8a4 4 0 0 1-8 0z" fill="#e86d92" stroke="#c45a7a" stroke-width="1.2"/><path d="M44 14h8v8a4 4 0 0 1-8 0z" fill="#fff" stroke="#c45a7a" stroke-width="1.2"/><path d="M52 14h8v8a4 4 0 0 1-8 0z" fill="#e86d92" stroke="#c45a7a" stroke-width="1.2"/></g></svg><span class="bcount"></span></button>
   <button id="basket" title="Basket — your saved bakes" aria-label="Open basket"><svg viewBox="0 0 90 70" width="92" height="72"><path d="M22 30C22 6 68 6 68 30" fill="none" stroke="#8a5a2b" stroke-width="6" stroke-linecap="round"/><path d="M22 30C22 9 68 9 68 30" fill="none" stroke="#c48a4c" stroke-width="2.5"/><path d="M6 30h78l-9 34H15z" fill="#c4874a"/><g stroke="#8a5a2b" stroke-width="2" opacity=".75"><path d="M10 30l3.0 34"/><path d="M17 30l2.6 34"/><path d="M24 30l2.2 34"/><path d="M31 30l1.8 34"/><path d="M38 30l1.4 34"/><path d="M45 30l1.0 34"/><path d="M52 30l0.6 34"/><path d="M59 30l0.2 34"/><path d="M66 30l-0.2 34"/><path d="M73 30l-0.6 34"/><path d="M80 30l-1.0 34"/></g><g stroke="#e2b07a" stroke-width="3" opacity=".8"><path d="M8 38h74M10 47h70M12 56h66"/></g><rect x="4" y="27" width="82" height="7" rx="3.5" fill="#a76b34"/></svg><b>Basket</b><span class="bcount"></span></button>
   <button id="bin" title="Dustbin — drop a topping here to throw it away" aria-label="Dustbin"><svg viewBox="0 0 64 76" width="58" height="68"><defs><linearGradient id="binG" x1="0" x2="1"><stop offset="0" stop-color="#9aa3ad"/><stop offset=".45" stop-color="#e3e8ee"/><stop offset="1" stop-color="#8d96a0"/></linearGradient></defs><rect x="25" y="2" width="14" height="6" rx="3" fill="#7d8690"/><rect x="5" y="7" width="54" height="9" rx="3" fill="url(#binG)" stroke="#6f7882"/><path d="M9 17h46l-5 55H14z" fill="url(#binG)" stroke="#6f7882"/><g stroke="#7d8690" stroke-width="2.4" stroke-linecap="round"><path d="M22 26l2 38M32 26v38M42 26l-2 38"/></g></svg><b>Bin</b></button>
+  <div id="shops"><div class="invbox"><div class="invh"><h3>🏪 My shops</h3><button class="x" id="shopsClose" title="Close">×</button></div>
+   <label class="melbl">Your baker name <input id="meName" maxlength="24" placeholder="e.g. Hailey"></label>
+   <div id="shopList"></div>
+   <div class="shopacts"><div><b>Open a new shop</b><input id="newShopName" maxlength="30" placeholder="Shop name"><button class="pill hot" id="newShop">Open shop</button></div>
+    <div><b>Join a friend’s shop</b><input id="joinCode" maxlength="6" placeholder="6-letter code" autocapitalize="characters"><button class="pill" id="joinShop">Join</button></div></div>
+   <p id="shopsMsg"></p><button class="pill" id="kitchenOnly">Just bake on my own (this computer)</button></div></div>
   <div id="inv"><div class="invbox"><div class="invh"><h3>🧺 Basket <small class="liveTag">saved on this computer</small></h3><button class="pill" id="invShop">Go to shop →</button><button class="x" id="invClose" title="Close">×</button></div><div id="invgrid"></div></div></div>
  </header>
 
@@ -307,9 +327,10 @@ button,.chip{font:inherit;cursor:pointer}
 <section class="scene" id="sc-shop">
   <div class="shopwall">
    <div class="awning"></div>
-   <div class="shophead"><h2 class="sh">butter shop <small class="liveTag">saved on this computer</small></h2><div class="coinbox">💰 <b id="coins">0</b></div></div>
+   <div class="shophead"><div><h2 class="sh"><span id="shopName">butter shop</span> <small class="liveTag">saved on this computer</small></h2><div class="shopmeta"><span id="shopCode"></span><button class="pill hot" id="inviteBtn">💌 Invite friends</button><button class="pill" id="switchShop">🏪 My shops</button></div><div id="members"></div></div><div class="coinbox">💰 <b id="coins">0</b></div></div>
    <div id="shelves"></div>
   </div>
+  <ul id="shopLog"></ul>
   <p class="sh traytitle">your basket · drag onto a shelf (or click) · click a shelf item to take it back</p>
   <div class="shoptray" id="shoptray"></div>
   <div class="btns"><button class="pill" id="shopBack">← Back to baking</button><button class="pill hot" id="openShop">☀ Open shop</button></div>
@@ -1142,42 +1163,90 @@ const FB='https://butter-76527-default-rtdb.asia-southeast1.firebasedatabase.app
 const LIVE={mode:'local',db:null,as:null,ro:false,tree:{}};
 Object.defineProperty(LIVE,'on',{get(){return LIVE.mode!=='local'}});
 function shopRefresh(){shopBadge();if(q('#inv').classList.contains('on'))renderInv();if(A.scene==='shop')renderShop();
- const t=LIVE.mode==='fb'?'● live · shared with everyone':LIVE.mode==='db'?'● live · Claude preview basket':'saved on this computer';document.querySelectorAll('.liveTag').forEach(l=>{l.textContent=LIVE.ro?t+' (view only)':t;l.classList.toggle('off',!LIVE.on)})}
+ const t=LIVE.mode==='fb'?'● live · '+(NET.info?.name||'shared shop'):LIVE.mode==='db'?'● live · Claude preview basket':'saved on this computer';document.querySelectorAll('.liveTag').forEach(l=>{l.textContent=LIVE.ro?t+' (view only)':t;l.classList.toggle('off',!LIVE.on)})}
 function fbApply(path,data,merge){const parts=path.split('/').filter(Boolean);if(!parts.length){LIVE.tree=merge?{...LIVE.tree,...(data||{})}:(data||{});}
  else{let o=LIVE.tree;for(let k=0;k<parts.length-1;k++){if(typeof o[parts[k]]!=='object'||!o[parts[k]])o[parts[k]]={};o=o[parts[k]]}const last=parts.at(-1);
   if(merge){o[last]=o[last]&&typeof o[last]==='object'?o[last]:{};for(const[k,v]of Object.entries(data||{}))v===null?delete o[last][k]:o[last][k]=v}else if(data===null)delete o[last];else o[last]=data}
  const T=LIVE.tree;SHOP.basket=Object.entries(T.basket||{}).map(([id,v])=>({...v,id})).sort((a,b)=>(a.t||0)-(b.t||0));
- const sh=Array(12).fill(null);Object.entries(T.shelf||{}).forEach(([k,v])=>{const n=+k.slice(1);if(v&&n>=0&&n<12)sh[n]={...v}});SHOP.shelf=sh;SHOP.coins=+T.coins||0;shopRefresh()}
-const fbReq=(p,method,body)=>fetch(`${FB}/butter/${p}.json`,{method,body:body===undefined?undefined:JSON.stringify(body)}).then(r=>{if(!r.ok)throw{code:r.status===401||r.status===403?'invalid_argument':'unavailable'};return r});
-function useFirebase(){return new Promise(res=>{let ok=false,es;try{es=new EventSource(FB+'/butter.json')}catch(e){return res(false)}
- const bail=()=>{if(!ok){try{es.close()}catch(e){}res(false)}};const tm=setTimeout(bail,7000);
- es.addEventListener('put',e=>{const d=JSON.parse(e.data);if(!ok){ok=true;clearTimeout(tm);LIVE.mode='fb';res(true)}fbApply(d.path,d.data,false)});
+ const sh=Array(12).fill(null);Object.entries(T.shelf||{}).forEach(([k,v])=>{const n=+k.slice(1);if(v&&n>=0&&n<12)sh[n]={...v}});SHOP.shelf=sh;SHOP.coins=+T.coins||0;
+ NET.info=T.info||NET.info;NET.members=T.members||{};NET.log=Object.values(T.log||{}).sort((a,b)=>(b.t||0)-(a.t||0)).slice(0,12);shopRefresh()}
+/* ---------- accounts (Firebase anonymous sign-in) and shops ---------- */
+const FBKEY='AIzaSyC-wIvynSFxXKlec2QqLNexOnsH-z_2OyE';
+const NET={ok:false,uid:null,name:'',shops:{},cur:null,info:null,members:{},log:[],es:null,auth:null};
+const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+async function token(){let a=NET.auth||lsGet('butter.auth');if(a&&a.exp>Date.now()+60000)return(NET.auth=a).id;
+ let r,j;if(a&&a.refresh){r=await fetch('https://securetoken.googleapis.com/v1/token?key='+FBKEY,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(a.refresh)});
+  if(r.ok){j=await r.json();a={id:j.id_token,refresh:j.refresh_token,uid:j.user_id,exp:Date.now()+(+j.expires_in)*1000}}else a=null}
+ if(!a||!a.id){r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key='+FBKEY,{method:'POST',headers:{'Content-Type':'application/json'},body:'{"returnSecureToken":true}'});
+  if(!r.ok)throw{code:'unavailable'};j=await r.json();a={id:j.idToken,refresh:j.refreshToken,uid:j.localId,exp:Date.now()+(+j.expiresIn)*1000}}
+ NET.auth=a;NET.uid=a.uid;lsSet('butter.auth',a);return a.id}
+async function fb(p,method='GET',body){const t=await token();const r=await fetch(`${FB}/${p}.json?auth=${encodeURIComponent(t)}`,{method,body:body===undefined?undefined:JSON.stringify(body)});
+ if(!r.ok)throw{code:r.status===401||r.status===403?'invalid_argument':'unavailable'};return r.json()}
+const fbReq=(p,method,body)=>fb(`shops/${NET.cur}/${p}`,method,body);
+const CODEABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',newCode=()=>Array.from({length:6},()=>CODEABC[Math.random()*CODEABC.length|0]).join('');
+function stream(path){if(NET.es){NET.es.close();NET.es=null}return token().then(t=>new Promise(res=>{const es=new EventSource(`${FB}/${path}.json?auth=${encodeURIComponent(t)}`);NET.es=es;let first=true;
+ es.addEventListener('put',e=>{const d=JSON.parse(e.data);fbApply(d.path,d.data,false);if(first){first=false;res(true)}});
  es.addEventListener('patch',e=>{const d=JSON.parse(e.data);fbApply(d.path,d.data,true)});
- es.addEventListener('cancel',()=>{clearTimeout(tm);bail()});es.onerror=()=>{if(!ok){clearTimeout(tm);bail()}}})}
-async function useClaudeDb(){try{if(typeof claude==='undefined'||!claude.use)return;const db=await claude.use('db');if(!db)return;LIVE.db=db;LIVE.as=await claude.use('assets');LIVE.mode='db';
+ es.addEventListener('auth_revoked',()=>{es.close();NET.auth=null;if(NET.cur&&path==='shops/'+NET.cur)stream(path)});
+ es.addEventListener('cancel',()=>{es.close();if(first)res(false)});setTimeout(()=>{if(first)res(false)},8000)}))}
+async function logIt(text){if(!NET.cur)return;try{await fb(`shops/${NET.cur}/log/${Date.now()}${Math.random().toString(36).slice(2,5)}`,'PUT',{who:NET.name||'A baker',text,t:Date.now()})}catch(e){}}
+async function loadMe(){const me=await fb('users/'+NET.uid)||{};NET.name=me.name||lsGet('butter.name')||'';NET.shops=me.shops||{};renderShops()}
+async function saveName(n){NET.name=String(n).slice(0,24).trim();lsSet('butter.name',NET.name);try{await fb('users/'+NET.uid+'/name','PUT',NET.name||'A baker');if(NET.cur&&NET.members[NET.uid])await fb(`shops/${NET.cur}/members/${NET.uid}/name`,'PUT',NET.name||'A baker')}catch(e){}}
+async function createShop(name){name=String(name||'').trim().slice(0,30)||((NET.name||'My')+"'s bakery");let id;
+ for(let k=0;k<5;k++){id=newCode();const ex=await fb(`shops/${id}/info`);if(!ex)break}
+ await fb(`shops/${id}/info`,'PUT',{name,owner:NET.uid,ownerName:NET.name||'A baker',created:Date.now()});
+ await fb(`shops/${id}/members/${NET.uid}`,'PUT',{name:NET.name||'A baker',role:'owner',joined:Date.now()});
+ await fb(`users/${NET.uid}/shops/${id}`,'PUT',{name,role:'owner'});NET.shops[id]={name,role:'owner'};await enterShop(id);logIt('opened the shop ✨')}
+async function joinShop(code){code=String(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);if(code.length!==6){shopsMsg('A shop code has 6 letters and numbers.');return}
+ const info=await fb(`shops/${code}/info`).catch(()=>null);if(!info){shopsMsg('No shop with that code — check it with your friend.');return}
+ if(!NET.shops[code]){await fb(`shops/${code}/members/${NET.uid}`,'PUT',{name:NET.name||'A baker',role:info.owner===NET.uid?'owner':'baker',joined:Date.now()});
+  await fb(`users/${NET.uid}/shops/${code}`,'PUT',{name:info.name,role:info.owner===NET.uid?'owner':'baker'});NET.shops[code]={name:info.name,role:'baker'};logIt('joined the shop 👋')}
+ await enterShop(code)}
+async function leaveShop(id){const s=NET.shops[id];if(!s||s.role==='owner')return;try{await fb(`shops/${id}/members/${NET.uid}`,'DELETE');await fb(`users/${NET.uid}/shops/${id}`,'DELETE')}catch(e){}
+ delete NET.shops[id];if(NET.cur===id)exitShop();renderShops()}
+async function enterShop(id){LIVE.tree={};NET.info=null;NET.members={};NET.log=[];NET.cur=id;lsSet('butter.cur',id);const ok=await stream('shops/'+id);
+ if(!ok){shopsMsg('Couldn’t open that shop.');exitShop();return}LIVE.mode='fb';LIVE.ro=false;closeShops();if(A.scene!=='shop')goShop();shopRefresh();say(`Welcome to ${NET.info?.name||'the shop'} ♡ Everything you save goes to this shop's basket.`,'#shint')}
+function exitShop(){if(NET.es){NET.es.close();NET.es=null}NET.cur=null;lsSet('butter.cur',null);LIVE.mode=LIVE.db?'db':'local';
+ if(LIVE.mode==='local'){const s=lsGet('butter.shop')||{};SHOP.basket=s.basket||[];SHOP.shelf=(s.shelf||[]).concat(Array(12).fill(null)).slice(0,12);SHOP.coins=s.coins||0}shopRefresh()}
+/* shops panel */
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+function shopsMsg(t){const m=q('#shopsMsg');if(m)m.textContent=t}
+function openShops(){q('#shops').classList.add('on');renderShops()}function closeShops(){q('#shops').classList.remove('on')}
+function renderShops(){const L=q('#shopList');if(!L)return;q('#meName').value=NET.name||'';
+ if(!NET.ok){L.innerHTML=`<p class="invempty">Shops need the internet version of butter — open <a href="https://haileyxineechin-lab.github.io/butter/" target="_blank" rel="noopener">haileyxineechin-lab.github.io/butter</a>.</p>`;return}
+ const ids=Object.keys(NET.shops);L.innerHTML=(ids.length?'':'<p class="invempty">No shops yet — open your own, or join a friend’s with their code.</p>')+ids.map(id=>{const s=NET.shops[id];
+  return`<div class="shoprow${NET.cur===id?' cur':''}"><div><b>${esc(s.name)}</b><span>${s.role==='owner'?'👑 your shop':'🧁 baker'} · code ${esc(id)}</span></div><button class="pill hot" data-enter="${esc(id)}">${NET.cur===id?'Open':'Enter'}</button>${s.role!=='owner'?`<button class="pill" data-leave="${esc(id)}">Leave</button>`:''}</div>`}).join('');
+ L.querySelectorAll('[data-enter]').forEach(b=>b.onclick=()=>enterShop(b.dataset.enter).catch(()=>shopsMsg('Couldn’t open that shop.')));
+ L.querySelectorAll('[data-leave]').forEach(b=>b.onclick=()=>leaveShop(b.dataset.leave))}
+function inviteLink(){return location.origin+location.pathname+'#shop-'+NET.cur}
+async function copyInvite(){const l=inviteLink();try{await navigator.clipboard.writeText(l);say('Invite link copied — send it to your friends ♡','#shint')}catch(e){say('Invite link: '+l,'#shint')}}
+async function goOnline(){try{await token();NET.ok=true;await loadMe();
+  const m=location.hash.match(/^#shop-([A-Z0-9]{6})$/i);if(m){await joinShop(m[1]);history.replaceState(null,'',location.pathname);return}
+  const cur=lsGet('butter.cur');if(cur&&NET.shops[cur])await enterShop(cur).catch(()=>{});}catch(e){NET.ok=false;renderShops()}}
+async function useClaudeDb(){try{if(typeof claude==='undefined'||!claude.use)return;const db=await claude.use('db');if(!db)return;LIVE.db=db;LIVE.as=await claude.use('assets');if(NET.cur)return;LIVE.mode='db';
  const fail=e=>console.warn('shop sync',e&&e.code);
  db.collection('basket').orderBy('t').onSnapshot(sn=>{SHOP.basket=sn.docs.map(d=>({...d.data(),id:d.id}));shopRefresh()},fail);
  db.collection('shelf').onSnapshot(sn=>{const sh=Array(12).fill(null);sn.docs.forEach(d=>{const i=+d.id.slice(1),v=d.data();if(v&&v.item&&i>=0&&i<12)sh[i]={...v.item}});SHOP.shelf=sh;shopRefresh()},fail);
  db.doc('shop/meta').onSnapshot(sn=>{SHOP.coins=sn.exists?(+sn.data().coins||0):0;shopRefresh()},fail);shopRefresh()}catch(e){console.warn(e)}}
-(async function goLive(){if(await useFirebase()){shopRefresh();return}await useClaudeDb()})();
+(async function goLive(){await goOnline();if(!NET.ok)await useClaudeDb()})();
 const dataBlob=u=>{const [h,b]=u.split(',');const bin=atob(b),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:h.slice(5).split(';')[0]})};
 function liveErr(e){if(e&&e.code==='invalid_argument'){LIVE.ro=true;say('You can look at the shared basket, but changes aren’t allowed here.',A.scene==='shop'?'#shint':A.scene==='top'?'#hint2':'#chint2');shopRefresh();return}
  say(e&&e.code==='quota_exceeded'?'The shared basket is full — sell or throw some things away first.':'Couldn’t reach the shared basket — try again in a moment.',A.scene==='shop'?'#shint':A.scene==='top'?'#hint2':'#chint2')}
 const ST={
  async add(it){if(LIVE.mode==='local'){SHOP.basket.push(it);shopSave();return true}
-  try{if(LIVE.mode==='fb'){await fbReq('basket/'+it.id,'PUT',{...it,t:Date.now()});return true}
+  try{if(LIVE.mode==='fb'){await fbReq('basket/'+it.id,'PUT',{...it,by:NET.name||'A baker',t:Date.now()});logIt('baked '+it.name);return true}
    if(LIVE.as&&it.img.startsWith('data:')){const up=await LIVE.as.upload(dataBlob(it.img));it.img='/_blob/'+up.id;it.asset=up.id}
    await LIVE.db.collection('basket').doc(it.id).set({...it,t:Date.now()});return true}catch(e){liveErr(e);return false}},
  async toss(it){if(LIVE.mode==='local'){SHOP.basket=SHOP.basket.filter(t=>t.id!==it.id);shopSave();return}
   try{if(LIVE.mode==='fb'){await fbReq('basket/'+it.id,'DELETE');return}await LIVE.db.collection('basket').doc(it.id).delete();if(it.asset&&LIVE.as)LIVE.as.delete(it.asset).catch(()=>{})}catch(e){liveErr(e)}},
  async shelve(it,i){if(LIVE.mode==='local'){SHOP.basket=SHOP.basket.filter(t=>t.id!==it.id);SHOP.shelf[i]=it;shopSave();return}
-  const {t,...item}=it;try{if(LIVE.mode==='fb'){await fbReq('shelf/s'+i,'PUT',item);await fbReq('basket/'+it.id,'DELETE');return}
+  const {t,...item}=it;try{if(LIVE.mode==='fb'){await fbReq('shelf/s'+i,'PUT',item);await fbReq('basket/'+it.id,'DELETE');logIt('put '+it.name+' on the shelf');return}
    await LIVE.db.doc('shelf/s'+i).set({item});await LIVE.db.collection('basket').doc(it.id).delete()}catch(e){liveErr(e)}},
  async unshelve(i){const it=SHOP.shelf[i];if(!it)return;if(LIVE.mode==='local'){SHOP.shelf[i]=null;SHOP.basket.push(it);shopSave();return}
   try{if(LIVE.mode==='fb'){await fbReq('basket/'+it.id,'PUT',{...it,t:Date.now()});await fbReq('shelf/s'+i,'DELETE');return}
    await LIVE.db.collection('basket').doc(it.id).set({...it,t:Date.now()});await LIVE.db.doc('shelf/s'+i).delete()}catch(e){liveErr(e)}},
  async sell(i){const it=SHOP.shelf[i];if(!it)return 0;if(LIVE.mode==='local'){SHOP.shelf[i]=null;SHOP.coins+=it.price;shopSave();return it.price}
-  try{if(LIVE.mode==='fb'){await fbReq('shelf/s'+i,'DELETE');await fbReq('coins','PUT',SHOP.coins+it.price);return it.price}
+  try{if(LIVE.mode==='fb'){await fbReq('shelf/s'+i,'DELETE');await fbReq('coins','PUT',SHOP.coins+it.price);logIt('sold '+it.name+' for $'+it.price);return it.price}
    await LIVE.db.doc('shelf/s'+i).delete();await LIVE.db.doc('shop/meta').set({coins:SHOP.coins+it.price});if(it.asset&&LIVE.as)LIVE.as.delete(it.asset).catch(()=>{});return it.price}catch(e){liveErr(e);return 0}}};
 function shopSave(){if(LIVE.on)return;try{localStorage.setItem('butter.shop',JSON.stringify({basket:SHOP.basket,shelf:SHOP.shelf,coins:SHOP.coins}))}catch(e){}}
 const svgImg=svg=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(svg))});
@@ -1228,7 +1297,10 @@ function renderShop(){const S=q('#shelves');S.innerHTML='';for(let r=0;r<3;r++){
  const T=q('#shoptray');T.innerHTML=SHOP.basket.length?'':'<span class="invempty">Basket empty — bake something and press 🧺 Save on the decorate page.</span>';
  SHOP.basket.forEach(it=>{const d=document.createElement('div');d.className='trayit';d.innerHTML=`<img alt=""><span></span>`;d.querySelector('img').src=safeSrc(it.img);d.querySelector('span').textContent='$'+(+it.price||0);d.title=String(it.name)+' · drag onto a shelf, or click';
   d.onpointerdown=e=>dragToShelf(e,it,d);T.appendChild(d)});
- q('#coins').textContent=SHOP.coins;shopBadge();const ob=q('#openShop');ob.textContent=SHOP.open?'🔒 Close shop':'☀ Open shop';ob.classList.toggle('hot',!SHOP.open)}
+ q('#coins').textContent=SHOP.coins;q('#shopName').textContent=NET.cur?(NET.info?.name||'Shop'):'butter shop';
+ q('#shopCode').textContent=NET.cur?'code '+NET.cur:'';q('#inviteBtn').style.display=NET.cur?'':'none';q('#switchShop').style.display=NET.ok?'':'none';
+ const M=q('#members');M.innerHTML='';if(NET.cur)Object.entries(NET.members).forEach(([u,m])=>{const c=document.createElement('span');c.className='mchip'+(u===NET.uid?' me':'');c.textContent=(m.role==='owner'?'👑 ':'🧁 ')+(m.name||'A baker')+(u===NET.uid?' (you)':'');M.appendChild(c)});
+ const G=q('#shopLog');G.innerHTML='';NET.cur&&NET.log.forEach(l=>{const li=document.createElement('li');li.textContent=`${l.who||'A baker'} ${l.text}`;G.appendChild(li)});G.style.display=NET.cur&&NET.log.length?'':'none';shopBadge();const ob=q('#openShop');ob.textContent=SHOP.open?'🔒 Close shop':'☀ Open shop';ob.classList.toggle('hot',!SHOP.open)}
 async function putOnShelf(it,i){if(i==null)i=SHOP.shelf.findIndex(s=>!s);if(i<0||SHOP.shelf[i]){say('The shelves are full!','#shint');return}
  await ST.shelve(it,i);renderShop()}
 function dragToShelf(e,it,src){e.preventDefault();const g=new Image();g.src=safeSrc(it.img);g.className='flyer';const w=src.offsetWidth*1.4;Object.assign(g.style,{width:w+'px',left:e.clientX-w/2+'px',top:e.clientY-w/2+'px'});document.body.appendChild(g);
@@ -1242,8 +1314,11 @@ function sellOne(){const full=SHOP.shelf.map((s,i)=>s?i:-1).filter(i=>i>=0);if(!
  ST.sell(i).then(()=>setTimeout(renderShop,900));ding&&ding();
  if(s){const p=document.createElement('div');p.className='sold';p.textContent=`Sold! +$${it.price}`;s.appendChild(p);s.querySelector('img')?.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-30px) scale(.6)'}],{duration:700,fill:'forwards'})}
 }
+function shopBtn(){if(NET.ok&&!NET.cur){openShops();return}goShop()}
 function goShop(){if(A.scene!=='shop')SHOP.back=A.scene;setScene('shop');renderShop()}
-(function initShop(){q('#shopBtn').onclick=goShop;q('#basket').onclick=openBasket;q('#invClose').onclick=()=>q('#inv').classList.remove('on');
+(function initShop(){q('#shopBtn').onclick=shopBtn;q('#shopsClose').onclick=closeShops;q('#shops').onclick=e=>{if(e.target.id==='shops')closeShops()};
+ q('#meName').onchange=e=>saveName(e.target.value);q('#newShop').onclick=()=>createShop(q('#newShopName').value).catch(()=>shopsMsg('Couldn’t open a shop right now.'));
+ q('#joinShop').onclick=()=>joinShop(q('#joinCode').value).catch(()=>shopsMsg('Couldn’t join right now.'));q('#switchShop').onclick=openShops;q('#inviteBtn').onclick=copyInvite;q('#kitchenOnly').onclick=()=>{exitShop();closeShops()};q('#basket').onclick=openBasket;q('#invClose').onclick=()=>q('#inv').classList.remove('on');
  q('#inv').onclick=e=>{if(e.target.id==='inv')q('#inv').classList.remove('on')};q('#invShop').onclick=()=>{q('#inv').classList.remove('on');goShop()};
  q('#openShop').onclick=toggleShop;q('#shopBack').onclick=()=>setScene(SHOP.back||'start');shopBadge()})();
 
