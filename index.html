@@ -881,8 +881,12 @@ function liner(x,ck){const u=1,cx=180,top=CBY+6-370*CUPK,bot=CBY+4,wt=380*CUPK,w
  x.save();x.clip(P);for(let i=-14;i<=14;i++){const u=i/14;x.strokeStyle=i%2?'rgba(255,255,255,.55)':'rgba(150,90,105,.28)';x.lineWidth=2.2;x.beginPath();x.moveTo(cx+u*wt,top);x.lineTo(cx+u*wb,bot+6);x.stroke()}x.restore();
  return P}
 function drawCup(ck){const x=ck.base.getContext('2d');x.clearRect(0,0,CWd,CHd);const pl=phImg('cup_plain');if(!pl.complete){pl.onload=()=>drawCake(ck);return}
- if(ck.tin){const u=1.5,P=liner(x,ck);x.save();x.beginPath();x.ellipse(180,CBY+6-370*CUPK,380*CUPK,15*u,0,0,7);x.fillStyle='#f3dde3';x.fill();x.restore();
-  if(ck.fill>0){const [,bat,cr]=ck.F,hb=CBY-(12+26*ck.fill+10*ck.rise)*u;x.save();x.beginPath();x.ellipse(180,hb,(240+(380-240)*Math.min(1,(CBY+4-hb)/(370*CUPK)))*CUPK*.96,9+5*ck.fill,0,0,7);x.fillStyle=topFill(x,mixC(bat,cr,ck.bake*.8),180,hb,1.2);x.fill();x.restore()}
+ if(ck.tin){const P=liner(x,ck),ry0=CBY+6-370*CUPK,rx0=380*CUPK,rr=22;
+  /* inside of the paper cup: back wall, then the batter surface seen through the opening, then the front rim */
+  x.save();x.beginPath();x.ellipse(180,ry0,rx0,rr,0,0,7);const gi=x.createLinearGradient(0,ry0-rr,0,ry0+rr);gi.addColorStop(0,'#d9a9b6');gi.addColorStop(1,'#f7e3e9');x.fillStyle=gi;x.fill();x.restore();
+  if(ck.fill>0){const [,bat,cr]=ck.F,hb=CBY-(30+44*ck.fill+14*ck.rise);x.save();x.beginPath();x.ellipse(180,ry0,rx0-1,rr-1,0,0,7);x.rect(180-rx0,ry0-80,rx0*2,80);x.clip();
+   x.beginPath();x.ellipse(180,hb,rx0*.97,rr*.92,0,0,7);x.fillStyle=topFill(x,mixC(bat,cr,ck.bake*.8),180,hb,1.2);x.fill();x.restore()}
+  x.save();x.beginPath();x.ellipse(180,ry0,rx0,rr,0,0,Math.PI);x.strokeStyle='#fbeef2';x.lineWidth=2.4;x.stroke();x.restore();
   if(ck.bake>0){x.save();x.globalAlpha=Math.min(1,ck.bake*1.3);cupTint(x,ck,pl);x.restore()}}
  else cupTint(x,ck,pl);compose(ck)}
 function drawCake(ck){if(ck.shape==='cup')return drawCup(ck);if(ck.photoKey&&!ck.tin){const x=ck.base.getContext('2d');x.clearRect(0,0,CWd,CHd);drawPhoto(x,ck);compose(ck);return}const x=ck.base.getContext('2d'),d=TINS[ck.shape],cx=180,s=tinScale(ck.shape),[,bat,cr]=ck.F;x.clearRect(0,0,CWd,CHd);
@@ -963,8 +967,8 @@ async function pour(){const m=q('#mixer');m.animate([{transform:'none'},{transfo
  if(ck.fill>0){say('This tin is full — drag it into the oven!','#chint');nudge(ck.el);return}
  C.busy=1;ck.F=FLAV[C.fi];const mr=m.getBoundingClientRect(),tr=ck.el.getBoundingClientRect(),g=m.cloneNode(true);g.removeAttribute('id');
  g.style.cssText=`position:fixed;z-index:999;left:${mr.left}px;top:${mr.top}px;width:${mr.width}px;pointer-events:none;transition:none`;document.body.appendChild(g);m.classList.add('away');
- /* tip the bowl to the right so the batter runs over the rim (lip) into the tin */
- const TH=62,rad=TH*Math.PI/180,vx=(.9-.5)*mr.width,vy=(.24-.5)*mr.height,lx=vx*Math.cos(rad)-vy*Math.sin(rad),ly=vx*Math.sin(rad)+vy*Math.cos(rad),
+ /* the bowl comes in from the right and tips left, so batter runs over its rim (away from the whisk handle) into the tin */
+ const TH=-62,rad=TH*Math.PI/180,vx=(.02-.5)*mr.width,vy=(.44-.5)*mr.height,lx=vx*Math.cos(rad)-vy*Math.sin(rad),ly=vx*Math.sin(rad)+vy*Math.cos(rad),
   lipX=tr.left+tr.width*.5,lipY=tr.top-Math.max(26,tr.height*.25),tx=lipX-lx-mr.width/2,ty=lipY-ly-mr.height/2;
  await g.animate([{left:mr.left+'px',top:mr.top+'px',transform:'none'},{left:tx+'px',top:ty+'px',transform:`rotate(${TH}deg)`}],{duration:560,easing:'cubic-bezier(.3,1,.4,1)',fill:'forwards'}).finished;
  const st=document.createElement('div');st.style.cssText=`position:fixed;z-index:1000;left:${lipX-6}px;top:${lipY-4}px;width:12px;height:${tr.top+tr.height*.45-lipY+4}px;border-radius:8px;background:linear-gradient(90deg,${shade(ck.F[1],-.15)},${shade(ck.F[1],.2)},${ck.F[1]});transform-origin:top;pointer-events:none`;
