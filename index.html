@@ -1078,7 +1078,9 @@ function dropBag(){const H=C.held;if(!H)return;C.held=null;removeEventListener('
 function holdBag(e,src,col,name){e.preventDefault();if(C.held)return;
  const r=src.getBoundingClientRect(),g=document.createElement('div');g.className='ghost';g.style.width=r.width+'px';g.style.height=r.height+'px';
  const inner=src.cloneNode(true);inner.classList.add('lift');inner.classList.remove('away');inner.style.cssText='width:100%;height:100%;margin:0;--tilt:0deg;transition:transform .12s';g.appendChild(inner);document.body.appendChild(g);src.classList.add('away');
- const ax=r.width*.5,ay=r.height*.96,paint=pipePainter(col);let sq=false;
+ /* the icing comes out of the nozzle tip, so the tip sits exactly on the pointer (and squeezing pivots around it) */
+ const im=src.querySelector('img'),ir=im?im.getBoundingClientRect():r,ax=ir.left-r.left+ir.width*.482,ay=ir.top-r.top+ir.height*.992;
+ inner.style.transformOrigin=`${ax}px ${ay}px`;const paint=pipePainter(col);let sq=false;
  const put=ev=>{g.style.left=ev.clientX-ax+'px';g.style.top=ev.clientY-ay+'px'};put(e);
  const H={src,g,mv:ev=>{put(ev);if(sq)paint(ev)},
   dn:ev=>{const bag=[...document.querySelectorAll('#bags .bag')].find(b=>over(b,ev));
